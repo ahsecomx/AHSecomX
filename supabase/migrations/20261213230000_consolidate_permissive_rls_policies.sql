@@ -32,7 +32,7 @@ create policy "Admins delete FAQs" on public.faqs for delete to authenticated us
 drop policy if exists "Admins manage private data" on public.leads;
 drop policy if exists "Authenticated users can submit leads" on public.leads;
 create policy "Admins read leads" on public.leads for select to authenticated using ((select private.has_admin_role()));
-create policy "Submit new leads or admin insert" on public.leads for insert to anon, authenticated with check (status = 'New' or (auth.uid() is not null and (select private.has_admin_role())));
+create policy "Submit new leads or admin insert" on public.leads for insert to anon, authenticated with check (status = 'New' or ((select auth.uid()) is not null and (select private.has_admin_role())));
 create policy "Admins update leads" on public.leads for update to authenticated using ((select private.has_admin_role())) with check ((select private.has_admin_role()));
 create policy "Admins delete leads" on public.leads for delete to authenticated using ((select private.has_admin_role()));
 
