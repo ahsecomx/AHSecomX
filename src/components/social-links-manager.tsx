@@ -124,7 +124,7 @@ function SocialLinksWorkspace() {
         {error && <p className="error" role="alert">{error}</p>}
         {notice && <p className="success" role="status">{notice}</p>}
 
-        <div className="split" style={{ alignItems: "start", gridTemplateColumns: "minmax(0,1.05fr) minmax(300px,.95fr)", gap: 24 }}>
+        <div className="split" style={{ alignItems: "start", gap: 24 }}>
           <div className="service-card">
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 18 }}>
               <h2 style={{ fontSize: 20, margin: 0 }}>{editingId ? "Edit social profile" : "Add a social profile"}</h2>
