@@ -5,7 +5,7 @@
 .team-section{padding:88px 0;background:#f7fafc}
 .team-section-page{padding-top:72px}
 .team-heading{margin-bottom:38px}
-.team-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:900px;margin:0 auto}
 .team-card{overflow:hidden;background:#fff;border:1px solid #e3eaf0;border-radius:14px;box-shadow:0 12px 34px rgba(7,27,45,.06);transition:transform .22s ease,box-shadow .22s ease}
 .team-card:hover{transform:translateY(-5px);box-shadow:0 18px 42px rgba(7,27,45,.12)}
 .team-photo{height:285px;display:grid;place-items:center;background:linear-gradient(145deg,#071b2d,#0877b9 72%,#13b86a);background-size:cover;background-position:center;position:relative}
@@ -17,3 +17,26 @@
 .team-bio{font-size:12px;line-height:1.75;color:#667788;margin:0}
 @media(max-width:950px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.team-photo{height:300px}}
 @media(max-width:600px){.team-section{padding:64px 0}.team-grid{grid-template-columns:1fr}.team-photo{height:340px}}
+
+/* Premium split hero — AHSecomX */
+.hero-split{padding:76px 0 78px;background:linear-gradient(112deg,#f8fbff 0%,#f2f7fb 52%,#071b2d 52%,#0a2940 100%);position:relative}
+.hero-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(390px,.95fr);align-items:center;gap:46px}
+.hero-content{padding:22px 0}
+.hero-content h1{max-width:650px;font-size:clamp(44px,5.3vw,68px)}
+.hero-content .hero-copy{max-width:560px}
+.hero-content .gradient-text{background:linear-gradient(90deg,#0877b9,#13b86a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-visual{min-height:470px;position:relative;overflow:hidden;border:1px solid #ffffff24;border-radius:24px;padding:32px;color:#fff;background:linear-gradient(145deg,#0a2940,#071b2d 70%);box-shadow:0 28px 70px #071b2d35}
+.hero-visual-glow{position:absolute;width:300px;height:300px;right:-80px;top:-120px;border-radius:50%;background:#0877b9;filter:blur(90px);opacity:.42}
+.hero-visual-label{position:relative;font-size:10px;letter-spacing:2px;color:#8db8d4;font-weight:800}
+.hero-visual-title{position:relative;font-size:27px;line-height:1.2;font-weight:800;letter-spacing:-.8px;max-width:300px;margin-top:18px}
+.hero-orbit{height:260px;max-width:430px;position:relative;margin:12px auto 0}
+.hero-orbit:before,.hero-orbit:after{content:"";position:absolute;border:1px solid #ffffff24;border-radius:50%;left:50%;top:52%;transform:translate(-50%,-50%);width:250px;height:180px}
+.hero-orbit:after{width:350px;height:230px;border-color:#13b86a55;transform:translate(-50%,-50%) rotate(-18deg)}
+.orbit-center{position:absolute;z-index:2;left:50%;top:52%;transform:translate(-50%,-50%);width:104px;height:104px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#0877b9,#13b86a);box-shadow:0 0 0 12px #ffffff0a,0 14px 34px #0005}
+.orbit-center span{font-size:30px;font-weight:900;letter-spacing:-2px}.orbit-center small{font-size:7px;letter-spacing:1.4px}
+.orbit-node{position:absolute;z-index:3;display:flex;flex-direction:column;gap:4px;padding:10px 14px;background:#ffffff12;border:1px solid #ffffff30;border-radius:10px;backdrop-filter:blur(10px);box-shadow:0 10px 25px #0002}
+.orbit-node b{font-size:9px;color:#42d78b;letter-spacing:1px}.orbit-node span{font-size:11px;font-weight:700}
+.orbit-node-one{left:0;top:28px}.orbit-node-two{right:0;top:86px}.orbit-node-three{left:50%;bottom:0;transform:translateX(-50%)}
+.hero-visual-footer{position:absolute;bottom:24px;left:32px;right:32px;display:flex;justify-content:space-between;border-top:1px solid #ffffff25;padding-top:15px;color:#9ab2c4;font-size:8px;letter-spacing:1.4px;font-weight:800}
+@media(max-width:900px){.hero-split{background:linear-gradient(180deg,#f8fbff 0%,#f2f7fb 56%,#071b2d 56%,#0a2940 100%)}.hero-layout{grid-template-columns:1fr;gap:34px}.hero-visual{max-width:620px;width:100%;margin:0 auto}}
+@media(max-width:600px){.hero-split{padding:56px 0 60px}.hero-layout{gap:28px}.hero-visual{min-height:430px;padding:24px}.hero-visual-footer{left:24px;right:24px}.hero-orbit{transform:scale(.9);transform-origin:top center;margin-top:20px}.team-grid{grid-template-columns:1fr;max-width:440px}.team-photo{height:340px}}
