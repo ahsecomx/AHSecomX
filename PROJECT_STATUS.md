@@ -2,31 +2,38 @@
 Updated: 2026-12-13
 
 ## Completed
-- [x] Repository inspected; initially empty.
-- [x] Next.js 16 App Router + TypeScript + Tailwind foundation, responsive shared navigation/footer and homepage.
-- [x] About, services, marketplace detail pages, case study listing/detail, blog listing/detail, FAQs, contact, privacy and terms.
-- [x] Contact form API with validation and Supabase lead insertion.
-- [x] Admin sign-in, role-checked dashboard and generic CRUD for team, services, case studies, metrics, testimonials, leads, notes, blog, categories/tags, FAQs, pages, media metadata, settings, user roles and activity logs.
-- [x] Admin media image upload to protected Supabase Storage bucket.
-- [x] Dedicated admin Image Studio page with authenticated uploads, media previews, and copyable image URLs.
-- [x] SEO metadata, dynamic sitemap, robots and Open Graph/Twitter metadata.
-- [x] Supabase schema, RLS, published-content policies, owner-only role management and site-media bucket applied.
-- [x] Seeded 13 core services and 6 FAQs into Supabase.\n- [x] Added four requested leadership profiles to Supabase in the specified order with editable neutral biographies.\n- [x] Added a responsive public Leadership section to the homepage and a dedicated /team page.\n- [x] Added Our Team to desktop/mobile navigation; added /team to sitemap.\n- [x] Existing Admin → Team members CRUD manages names, designations, biographies, image URLs, order and publish state.
+- [x] Next.js 16 App Router + TypeScript + Tailwind foundation.
+- [x] Responsive premium homepage with split hero, brand navy/blue/green palette, shared header/footer.
+- [x] Public pages: About, Services, marketplace service details, Case Studies, Blog, FAQs, Contact, Privacy, Terms and Our Team.
+- [x] Leadership section on homepage and dedicated /team page, with two profile cards per row on desktop and one per row on narrow mobile.
+- [x] Supabase schema, RLS, published-content policies, owner-only role management and site-media bucket.
+- [x] Supabase seeded with 13 core services, 6 FAQs and the four leadership profiles in requested order.
+- [x] Team profiles are editable in Admin, including designation, biography, display order, publish state and portrait URL.
+- [x] Admin image upload control for team portraits to the protected site-media bucket.
+- [x] Contact lead form, SEO metadata, sitemap, robots and social metadata.
+- [x] GitHub Actions CI: npm install, npm audit report, typecheck, lint and production build all passed for the latest design commit.
 
-## Pending before production
-- [ ] Set the actual production site URL and Supabase public environment variables.
-- [ ] Create trusted Supabase Auth user and assign owner role manually in SQL editor. Public registration is disabled.
-- [ ] Upload the four original team photographs and the fifth-image company logo; attach portraits to their matching profiles and extract the exact logo asset.\n- [ ] Professionally edit Saddaqat Abbas’s supplied original photograph with a corporate-office background while preserving identity.\n- [ ] Add verified agency contact details, testimonials and client case studies. No fabricated results.
-- [ ] Add a rich-text editor; review and harden generic admin CRUD validation.
-- [ ] Run final typecheck, lint, production build, accessibility and security tests.
-- [ ] Configure production deployment and domain.
+## Leadership records
+1. Ali Raza — CEO & Founder
+2. Sadaqat Abbas — Managing Director
+3. Ali Hassan — Operations Manager
+4. Malik Atif — Technical Lead
 
-## Supabase
-Existing connected project used. Migration history includes initial_schema, public_related_content_and_owner_role_guard, users_read_own_role and seed_core_services_and_faqs. RLS enabled; site-media bucket created. Services, FAQs and four leadership profile records seeded. Leadership portraits and official logo await the original image uploads; testimonials and case studies await verified inputs.
+Neutral editable biographies are used. No unverified qualifications, achievements or client results have been invented.
+
+## Remaining items — do not mark as complete
+- [ ] Upload the four supplied portrait files and official logo into the repository or Supabase Storage, then attach the portrait URLs to the corresponding records. The database image_url values are currently null.
+- [ ] Apply the requested corporate-office background edit to the specific original photo once the exact source image is confirmed for Sadaqat Abbas. Preserve the person's identity and natural appearance.
+- [ ] Configure a real first administrator in Supabase Auth and assign the owner role.
+- [ ] Add verified contact details, testimonials and client case studies.
+- [ ] Configure a production URL and deployment.
+
+## Hosting constraint
+The current application uses Next.js server components, cookie-based Supabase SSR and API routes. GitHub Pages serves static files only; it cannot run this server-side Next.js application as currently built. Do not describe the site as live on GitHub Pages. A GitHub-only static deployment requires a deliberate conversion to static export/client-side Supabase flows and replacement of server API routes. No Vercel or other hosting provider has been configured.
 
 ## Environment
 - NEXT_PUBLIC_SITE_URL
 - NEXT_PUBLIC_SUPABASE_URL
 - NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
 
-Never expose a Supabase secret/service-role key in client code or commit secrets.
+Never expose a Supabase secret/service-role key in browser code or commit secrets.
