@@ -5,9 +5,11 @@ import {createClient} from '@/lib/supabase/client';
 
 type Media={id:string;name:string;path:string;mime_type?:string|null;alt_text?:string|null;created_at?:string};
 export function ImageStudio({initialImages,initialError}:{initialImages:Media[];initialError:string}){
-  const [images,setImages]=useState(initialImages);\n  useEffect(()=>setImages(initialImages),[initialImages]);\n  useEffect(()=>setMessage(initialError),[initialError]);
+  const [images,setImages]=useState(initialImages);
   const [busy,setBusy]=useState(false);
-  const [message,setMessage]=useState(initialError);\n  useEffect(()=>setImages(initialImages),[initialImages]);\n  useEffect(()=>setMessage(initialError),[initialError]);
+  const [message,setMessage]=useState(initialError);
+  useEffect(()=>setImages(initialImages),[initialImages]);
+  useEffect(()=>setMessage(initialError),[initialError]);\n  useEffect(()=>setImages(initialImages),[initialImages]);\n  useEffect(()=>setMessage(initialError),[initialError]);
   const [selected,setSelected]=useState('');
   const [alt,setAlt]=useState('');
   async function upload(e:React.ChangeEvent<HTMLInputElement>){
