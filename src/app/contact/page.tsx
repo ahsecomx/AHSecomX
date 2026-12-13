@@ -1,5 +1,5 @@
-import { PageHero } from "@/components/page-hero";
 "use client";
+import { PageHero } from "@/components/page-hero";
 
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
