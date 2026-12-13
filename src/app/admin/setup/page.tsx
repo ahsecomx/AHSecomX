@@ -41,7 +41,7 @@ export default function AdminSetup() {
       const supabase = createClient();
 
       if (mode === "signup") {
-        const basePath = window.location.pathname.replace(/\\/admin\\/setup\\/?$/, "");
+        const basePath = window.location.pathname.split("/admin/setup")[0];
         const emailRedirectTo = `${window.location.origin}${basePath}/admin/setup/`;
         const { data, error } = await supabase.auth.signUp({
           email: email.trim().toLowerCase(),
