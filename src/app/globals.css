@@ -520,3 +520,64 @@ h1 .gradient-text,h2 .gradient-text{
 .hero-owner-tag{align-self:flex-start;margin-top:18px;padding:11px 14px;border-left:3px solid #13b86a;background:rgba(4,22,38,.62);backdrop-filter:blur(8px);color:#f2fbff;font-size:11px;font-weight:700;letter-spacing:.2px}
 @media(max-width:900px){.hero-split{background:linear-gradient(180deg,#f7fbff 0%,#edf5fa 54%,#071b2d 54%,#071b2d 100%)}.hero-owner-visual{justify-self:center;max-width:650px;min-height:560px}}
 @media(max-width:600px){.hero-content h1{font-size:clamp(39px,10.5vw,54px);letter-spacing:-1.9px}.hero-content>.eyebrow{font-size:9px;letter-spacing:1px}.hero-owner-visual{min-height:470px;padding:20px;border-radius:18px}.hero-owner-photo{object-position:center 16%}.hero-owner-tag{font-size:10px}}
+
+
+/* Service cards: meaningful icons and marketplace brand marks */
+.service-mark{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:max-content;min-width:56px;max-width:100%;height:54px;
+  padding:7px 12px;margin-bottom:24px;border-radius:14px;
+  background:linear-gradient(145deg,#edf7ff,#eefaf6);
+  color:#075985;box-shadow:inset 0 0 0 1px rgba(8,119,185,.08);
+}
+.service-mark-generic{width:54px;padding:0;background:linear-gradient(145deg,#e8f3fc,#e7f8f3);color:#086b92}
+.service-mark-amazon{background:#fff8eb;color:#172b3c}
+.service-amazon-word{display:flex;flex-direction:column;align-items:center;gap:0;font-family:Arial,sans-serif;font-size:17px;font-weight:800;letter-spacing:-1px;line-height:1}
+.service-amazon-word svg{width:44px;height:10px;margin-top:-1px;overflow:visible}
+.service-mark-walmart{background:#f1f8ff;color:#0874c9}
+.service-walmart-word{display:flex;align-items:center;gap:5px;font-family:Arial,sans-serif;font-size:16px;font-weight:750;letter-spacing:-.55px}
+.service-walmart-word svg{width:21px;height:21px;flex:none}
+.service-mark-ebay{background:#f5f7fb}
+.service-ebay-word{display:flex;align-items:center;font-family:Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:-1.8px;line-height:1}
+.service-ebay-word span:nth-child(1){color:#e53238}
+.service-ebay-word span:nth-child(2){color:#0064d2}
+.service-ebay-word span:nth-child(3){color:#f5af02}
+.service-ebay-word span:nth-child(4){color:#86b817}
+.service-mark-etsy{background:#fff3e9;color:#f1641e}
+.service-etsy-word{font-family:Georgia,serif;font-size:24px;font-weight:700;letter-spacing:-1.2px}
+.service-mark-shopify{background:#f2f9ee;color:#293c2c}
+.service-shopify-word{display:flex;align-items:center;gap:5px;font-family:Arial,sans-serif;font-size:14px;font-weight:800;letter-spacing:-.6px}
+.service-shopify-word svg{width:25px;height:29px;flex:none}
+.service-mark-tiktok-shop{background:#f4f5f7;color:#111}
+.service-tiktok-word{display:flex;align-items:center;gap:5px;font-family:Arial,sans-serif;font-size:15px;font-weight:800;letter-spacing:-.7px}
+.service-tiktok-word svg{width:23px;height:28px;flex:none}
+.service-mark-temu{background:#fff4eb;color:#f36c21}
+.service-temu-word{font-family:Arial,sans-serif;font-size:23px;font-weight:900;letter-spacing:-1.4px}
+@media(max-width:600px){
+  .service-mark{height:52px;margin-bottom:20px}
+  .service-card{min-width:0}
+}
+
+/* One identical homepage message on every screen, with a visible moving light */
+.hero-content .hero-headline{
+  color:#082b45!important;-webkit-text-fill-color:#082b45;
+  max-width:690px;font-size:clamp(42px,4.8vw,64px);line-height:1.08;
+  letter-spacing:-2.5px;font-weight:800;
+}
+.hero-content .hero-headline .gradient-text{
+  display:inline;background:linear-gradient(100deg,#075985 0%,#1d4ed8 27%,#6d28d9 53%,#0f766e 78%,#075985 100%);
+  background-size:260% 100%;-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  filter:drop-shadow(0 2px 3px rgba(8,90,130,.2)) drop-shadow(0 0 12px rgba(59,130,246,.2));
+  animation:ahs-headline-light-flow 6.5s ease-in-out infinite alternate;
+}
+@keyframes ahs-headline-light-flow{
+  0%{background-position:0% 50%;filter:drop-shadow(0 2px 3px rgba(8,90,130,.18)) drop-shadow(0 0 9px rgba(59,130,246,.17))}
+  100%{background-position:100% 50%;filter:drop-shadow(0 2px 4px rgba(8,90,130,.25)) drop-shadow(0 0 15px rgba(20,184,166,.28))}
+}
+@media(max-width:600px){
+  .hero-content .hero-headline{font-size:clamp(39px,10.5vw,54px);letter-spacing:-1.9px;line-height:1.12}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-content .hero-headline .gradient-text{animation:none;background-position:50% 50%}
+}
