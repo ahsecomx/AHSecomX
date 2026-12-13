@@ -1,4 +1,5 @@
 import type {MetadataRoute} from "next";
+export const dynamic="force-static";
 import {services} from "@/lib/data";
 import {createBuildClient} from "@/lib/supabase/build";
 export default async function sitemap():Promise<MetadataRoute.Sitemap>{
