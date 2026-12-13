@@ -13,7 +13,6 @@ import {
   FolderOpen,
   Globe2,
   HelpCircle,
-  Image,
   Images,
   ListChecks,
   LogOut,
@@ -148,7 +147,6 @@ function Dashboard() {
     .filter((group) => group.apps.length > 0);
 
   const totalApps = allApps.length;
-  const IconPublic = Globe2;
 
   return (
     <section className="admin-shell">
@@ -168,7 +166,7 @@ function Dashboard() {
 
           <div className="admin-header-actions">
             <Link className="admin-public-button" href="/" target="_blank" rel="noopener noreferrer">
-              <IconPublic size={18} />
+              <Globe2 size={18} />
               <span>Open Public Website</span>
               <ExternalLink size={15} />
             </Link>
@@ -237,14 +235,6 @@ function Dashboard() {
           )}
         </div>
 
-        <Link className="admin-public-card" href="/" target="_blank" rel="noopener noreferrer">
-          <span className="admin-public-card-icon"><Globe2 size={25} /></span>
-          <span className="admin-public-card-copy">
-            <strong>Public website</strong>
-            <span>Preview the live AHSecomX website separately from your admin tools.</span>
-          </span>
-          <span className="admin-public-card-action">Visit website <ExternalLink size={15} /></span>
-        </Link>
 
         <div className="admin-footer-note">
           <FileText size={14} />

@@ -879,18 +879,6 @@ h1 .gradient-text,h2 .gradient-text{
 .admin-no-apps svg{margin:0 auto 10px}
 .admin-no-apps h3{margin:0 0 5px;color:#1c3852;font-size:15px}
 .admin-no-apps p{margin:0;font-size:11px}
-.admin-public-card{
-  display:flex;align-items:center;gap:16px;margin-top:36px;padding:20px 22px;
-  border:1px solid #cfe0ed;border-radius:16px;
-  background:linear-gradient(110deg,#eff7fc,#f6fbff 64%,#effaf7);
-  transition:transform .2s ease,box-shadow .2s ease
-}
-.admin-public-card:hover{transform:translateY(-2px);box-shadow:0 12px 25px rgba(16,42,67,.07)}
-.admin-public-card-icon{width:49px;height:49px;flex:none;display:grid;place-items:center;border-radius:14px;background:#d9eff7;color:#08759b}
-.admin-public-card-copy{display:flex;flex:1;flex-direction:column;gap:4px;min-width:0}
-.admin-public-card-copy strong{color:#153b57;font-size:14px}
-.admin-public-card-copy>span{color:#637990;font-size:11px;line-height:1.6}
-.admin-public-card-action{display:inline-flex;align-items:center;gap:7px;flex:none;color:#0877a5;font-size:11px;font-weight:850}
 .admin-footer-note{display:flex;align-items:center;gap:8px;margin-top:14px;color:#91a0ae;font-size:10px;line-height:1.6}
 .admin-footer-note svg{flex:none}
 @media(max-width:800px){
@@ -914,12 +902,6 @@ h1 .gradient-text,h2 .gradient-text{
   .admin-app-card h3{font-size:12px}
   .admin-app-card p{min-height:47px;font-size:9.5px}
   .admin-app-card-footer{align-items:flex-start;flex-direction:column;gap:4px;font-size:9px}
-  .admin-public-card{align-items:flex-start;gap:11px;padding:16px 13px}
-  .admin-public-card-icon{width:40px;height:40px;border-radius:12px}
-  .admin-public-card-copy strong{font-size:12px}
-  .admin-public-card-copy>span{font-size:9.5px}
-  .admin-public-card-action{font-size:0;gap:0}
-  .admin-public-card-action svg{width:17px;height:17px}
   .admin-group-heading>span{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){
