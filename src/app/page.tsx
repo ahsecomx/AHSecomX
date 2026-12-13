@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Compass, Target, TrendingUp } from "lucide-react";
 import { services,processSteps,marketplaces } from "@/lib/data";
 import { HomeProof } from "@/components/home-proof";
+import { TeamSection } from "@/components/team-section";
 import { createClient } from "@/lib/supabase/server";
 export default async function Home(){let homeServices=services;try{const db=await createClient();const {data}=await db.from("services").select("title,slug,summary,description,icon").eq("is_published",true).order("display_order");if(data?.length)homeServices=data.map(s=>({title:s.title,slug:s.slug,desc:s.summary||s.description||"",icon:s.icon||"EC"}));}catch{}return <>
 <section className="hero"><div className="container"><span className="eyebrow">E-commerce growth partners</span><h1>Build your brand.<br/><span className="gradient-text">Grow with purpose.</span></h1><p className="hero-copy">Your next stage of e-commerce growth starts with the right strategy and the right people. We help ambitious brands manage, optimize and scale across leading marketplaces.</p><div className="button-row"><Link className="button-primary" href="/contact">Discuss your growth <ArrowUpRight size={17}/></Link><Link className="button-secondary" href="/services">Explore our services <ArrowRight size={16}/></Link></div><div className="hero-foot"><span>Marketplace-focused expertise</span><span>Strategy meets execution</span><span>Built around your goals</span></div></div></section>
