@@ -17,7 +17,7 @@ International e-commerce growth and marketplace management agency website.
 5. Open http://localhost:3000.
 
 ## Supabase
-The connected project already contains the application schema and four migrations. Public-schema application tables have RLS enabled. Existing content includes 13 services, 6 FAQs and the four leadership profiles in the requested order. Preserve production records and review `PROJECT_STATUS.md` before applying schema or policy changes.
+The connected project already contains the application schema and seven migrations. Public-schema application tables have RLS enabled. Existing content includes 13 services, 6 FAQs and the four leadership profiles in the requested order. Preserve production records and review `PROJECT_STATUS.md` before applying schema or policy changes.
 
 The `site-media` bucket exists and allows public reads for published assets; admin-only policies control uploads, updates and deletes. At the latest audit it contained no uploaded objects, and the leadership `image_url` fields were still null.
 
