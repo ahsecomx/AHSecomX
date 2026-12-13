@@ -41,7 +41,7 @@ export default function AdminSetup() {
       const supabase = createClient();
 
       if (mode === "signup") {
-        const basePath = window.location.pathname.replace(/\/admin\/setup\/?$/, "");
+        const basePath = window.location.pathname.replace(/\\/admin\\/setup\\/?$/, "");
         const emailRedirectTo = `${window.location.origin}${basePath}/admin/setup/`;
         const { data, error } = await supabase.auth.signUp({
           email: email.trim().toLowerCase(),
@@ -67,10 +67,10 @@ export default function AdminSetup() {
         if (error) throw error;
       }
 
-      const { error: claimError } = await supabase.rpc("claim_initial_owner", {
-        setup_token: setupToken.trim(),
+      const { error: claimError } = await supabase.functions.invoke("claim-owner", {
+        body: { setup_token: setupToken.trim() },
       });
-      if (claimError) throw claimError;
+      if (claimError) throw new Error("Owner setup could not be completed. Check the one-time key and your signed-in session, then try again.");
 
       await supabase.auth.refreshSession();
       router.replace("/admin");
