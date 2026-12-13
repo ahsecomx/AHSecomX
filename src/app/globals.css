@@ -339,3 +339,32 @@ input,select,textarea{accent-color:#1769aa}
 .marketplace-home-logo .walmart-wordmark{font-size:24px}
 .marketplace-logo-frame.logo-fallback:after,.marketplace-home-logo.logo-fallback:after{content:attr(aria-label);font-size:25px;font-weight:800;color:#1769aa;letter-spacing:-.7px}
 @media(max-width:900px){.header-nav-row .desktop-nav a.nav-active:not(.nav-home){height:32px}}
+
+/* AHSecomX premium brand identity and typography */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap');
+:root{--brand-navy:#071b2d;--brand-blue:#0877b9;--brand-teal:#13b86a;--brand-cyan:#29b8c7;--heading-gradient:linear-gradient(105deg,#0b3150 0%,#0877b9 52%,#13a985 100%)}
+body{font-family:'Manrope',ui-sans-serif,system-ui,sans-serif}
+h1,h2,h3,h4,.brand-name{font-family:'Sora','Manrope',ui-sans-serif,sans-serif}
+.page-hero h1,.section-head h2,.prose h2,.section .container>h1,.section .container>h2{background:var(--heading-gradient);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-1.35px}
+.section-head h2{font-weight:700;line-height:1.16}
+.page-hero h1{font-weight:800;line-height:1.08}
+.section-head .eyebrow,.page-hero .eyebrow{color:#0c9b8c}
+.section-head .eyebrow:before,.page-hero .eyebrow:before{background:linear-gradient(90deg,#0877b9,#13b86a)}
+.service-card h3,.info-card h3,.step-card h3,.faq-item h3,.team-card-body h3{font-family:'Sora',sans-serif;color:#123b58;letter-spacing:-.45px}
+.prose h2{font-weight:700}
+h3{letter-spacing:-.35px}
+.brand{display:inline-flex;align-items:center;gap:0;min-width:max-content}
+.brand-lockup{display:inline-flex;align-items:center;gap:11px}
+.brand-symbol{width:47px;height:47px;flex:none;filter:drop-shadow(0 7px 12px rgba(8,119,185,.16))}
+.brand-type{display:flex;flex-direction:column;gap:5px;line-height:1}
+.brand-name{display:flex;align-items:baseline;gap:0;font-size:25px;font-weight:800;letter-spacing:-1.25px;white-space:nowrap}
+.brand-name b{color:#071b2d;font-weight:800}
+.brand-name>span{color:#0877b9;font-weight:700}
+.brand-name i{font-style:normal;color:#13a985;font-weight:800}
+.brand-type small{font-family:'Manrope',sans-serif;font-size:7px;font-weight:800;letter-spacing:2px;color:#6e8294;white-space:nowrap}
+.footer .brand-lockup-footer .brand-name b{color:#fff}
+.footer .brand-lockup-footer .brand-type small{color:#a8bac9}
+.footer .brand-symbol{width:44px;height:44px}
+.orbit-center span{font-family:'Sora',sans-serif;font-size:26px;letter-spacing:-1.6px}
+@media(max-width:600px){.brand-symbol{width:41px;height:41px}.brand-name{font-size:22px;letter-spacing:-1px}.brand-type small{font-size:6px;letter-spacing:1.6px}.brand-lockup{gap:9px}}
+@media(prefers-reduced-motion:reduce){.brand-symbol{filter:none}}
