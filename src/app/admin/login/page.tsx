@@ -43,9 +43,9 @@ export default function AdminLogin() {
   }
 
   return (
-    <section className="section">
-      <div className="container" style={{ maxWidth: 520 }}>
-        <form className="service-card" onSubmit={submit}>
+    <section className="admin-login-shell">
+      <div className="admin-login-container">
+        <form className="service-card admin-login-card" onSubmit={submit}>
           <span className="eyebrow">Secure workspace</span>
           <h1 style={{ fontSize: 38 }}>{mode === "login" ? "Admin sign in" : "Reset your password"}</h1>
           <p className="form-note">

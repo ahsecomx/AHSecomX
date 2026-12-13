@@ -908,3 +908,44 @@ h1 .gradient-text,h2 .gradient-text{
   .admin-app-card,.admin-public-card,.admin-public-button{transition:none}
   .admin-app-card:hover,.admin-public-card:hover,.admin-public-button:hover{transform:none}
 }
+
+
+/* Keep the public site chrome completely outside every admin route. */
+.admin-brand-header{
+  position:relative;z-index:2;height:82px;width:100%;
+  border-bottom:1px solid #e4eaf1;background:#fff;
+}
+.admin-brand-wrap{
+  display:flex;align-items:center;width:100%;height:100%;
+  max-width:1200px;margin:0 auto;padding:0 28px;
+}
+.admin-brand-logo{display:inline-flex;align-items:center;min-width:0}
+.admin-route-main{min-height:100vh}
+.admin-brand-header+.admin-route-main{min-height:calc(100vh - 82px)}
+.admin-login-shell{
+  min-height:calc(100vh - 82px);display:flex;align-items:center;
+  padding:58px 0 76px;
+  background:radial-gradient(ellipse at 16% 8%,rgba(8,119,185,.09),transparent 36%),
+    radial-gradient(ellipse at 90% 92%,rgba(19,184,106,.08),transparent 33%),
+    linear-gradient(135deg,#f7faff 0%,#f1f6fc 55%,#f8fbff 100%);
+}
+.admin-login-container{width:100%;max-width:520px;margin:0 auto;padding:0 28px}
+.admin-login-card{
+  width:100%;padding:34px 32px;border:1px solid #dce6f0;border-radius:18px;
+  background:rgba(255,255,255,.97);box-shadow:0 24px 60px rgba(15,42,67,.09);
+}
+.admin-login-card .eyebrow{margin-bottom:3px}
+.admin-login-card h1{
+  max-width:none;margin:19px 0 12px;font-size:36px!important;
+  line-height:1.12;letter-spacing:-1.5px;
+}
+.admin-login-card .button-primary{min-height:46px}
+@media(max-width:600px){
+  .admin-brand-wrap{padding:0 20px}
+  .admin-brand-header{height:74px}
+  .admin-brand-header+.admin-route-main{min-height:calc(100vh - 74px)}
+  .admin-login-shell{min-height:calc(100vh - 74px);padding:35px 0 48px}
+  .admin-login-container{padding:0 18px}
+  .admin-login-card{padding:25px 21px;border-radius:15px}
+  .admin-login-card h1{font-size:31px!important}
+}
