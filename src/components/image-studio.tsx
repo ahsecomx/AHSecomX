@@ -1,11 +1,11 @@
 "use client";
 
-import {useState} from 'react';
+import {useEffect,useState} from 'react';
 import {createClient} from '@/lib/supabase/client';
 
 type Media={id:string;name:string;path:string;mime_type?:string|null;alt_text?:string|null;created_at?:string};
 export function ImageStudio({initialImages,initialError}:{initialImages:Media[];initialError:string}){
-  const [images,setImages]=useState(initialImages);
+  const [images,setImages]=useState(initialImages);\n  useEffect(()=>setImages(initialImages),[initialImages]);\n  useEffect(()=>setMessage(initialError),[initialError]);
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState(initialError);
   const [selected,setSelected]=useState('');
