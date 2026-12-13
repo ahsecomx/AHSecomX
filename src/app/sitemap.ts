@@ -1,1 +1,3 @@
-import type {MetadataRoute} from 'next';export default function sitemap():MetadataRoute.Sitemap{const base='https://ahsecomx.com';return ['','about','services','case-studies','blog','faqs','contact','privacy','terms'].map(p=>({url:p?base+'/'+p:base,lastModified:new Date(),changeFrequency:'weekly',priority:p===''?1:.7}));}
+import type {MetadataRoute} from 'next';
+import {services} from '@/lib/data';
+export default function sitemap():MetadataRoute.Sitemap{const base='https://ahsecomx.com';const pages=['','about','services','case-studies','blog','faqs','contact','privacy','terms'];return [...pages.map(p=>({url:p?base+'/'+p:base,lastModified:new Date(),changeFrequency:'weekly' as const,priority:p===''?1:.7})),...services.map(s=>({url:base+'/services/'+s.slug,lastModified:new Date(),changeFrequency:'monthly' as const,priority:.65}))];}
