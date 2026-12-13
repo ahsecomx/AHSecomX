@@ -1,39 +1,62 @@
 # AHSecomX Project Status
-Updated: 2026-12-13
+Updated: 2026-12-13 (repository and connected Supabase audit)
 
-## Completed
-- [x] Next.js 16 App Router + TypeScript + Tailwind foundation.
-- [x] Responsive premium homepage with split hero, brand navy/blue/green palette, shared header/footer.
-- [x] Public pages: About, Services, marketplace service details, Case Studies, Blog, FAQs, Contact, Privacy, Terms and Our Team.
-- [x] Leadership section on homepage and dedicated /team page, with two profile cards per row on desktop and one per row on narrow mobile.
-- [x] Supabase schema, RLS, published-content policies, owner-only role management and site-media bucket.
-- [x] Supabase seeded with 13 core services, 6 FAQs and the four leadership profiles in requested order.
-- [x] Team profiles are editable in Admin, including designation, biography, display order, publish state and portrait URL.
-- [x] Admin image upload control for team portraits to the protected site-media bucket.
-- [x] Contact lead form, SEO metadata, sitemap, robots and social metadata.
-- [x] GitHub Actions CI: npm install, npm audit report, typecheck, lint and production build all passed for the latest design commit.
+## Verified repository baseline
+- Next.js 16 App Router, TypeScript, Tailwind CSS v4, Supabase JS/SSR.
+- Existing public routes include Home, About, Services and service details, Case Studies and details, Blog and details, FAQs, Contact, Team, Privacy and Terms.
+- Existing admin modules cover team, services, service features/FAQs, case studies/metrics, testimonials, leads/notes, blog posts/categories/tags, FAQs, website pages, media, site settings, roles and activity logs.
+- Existing CI workflow checks typecheck, lint and Next.js production build. Latest recorded CI run on the audited main commit succeeded: https://github.com/ahsecomx/AHSecomX/actions/runs/49141054021
+- No package lockfile was present in the repository tree at audit time.
 
-## Leadership records
-1. Ali Raza — CEO & Founder
-2. Sadaqat Abbas — Managing Director
-3. Ali Hassan — Operations Manager
-4. Malik Atif — Technical Lead
+## Connected Supabase baseline
+- Existing project: ahsecomx's Project (ref: adimvnadzznwwfpeqmdf), ACTIVE_HEALTHY, PostgreSQL 17.
+- Four recorded migrations currently exist in Supabase; the repository contains the matching initial schema and subsequent migration files.
+- Public schema tables inspected; RLS is enabled on all listed application tables.
+- Existing records preserved: 4 team members, 13 services, 6 FAQs.
+- Leadership order and designations verified:
+  1. Ali Raza — CEO & Founder
+  2. Sadaqat Abbas — Managing Director
+  3. Ali Hassan — Operations Manager
+  4. Malik Atif — Technical Lead
+- All four team records are published; all four image_url fields are NULL.
+- site-media Storage bucket exists and is public for public image delivery; no objects were present in that bucket at audit time. Upload/update/delete policies require an admin role.
+- No Supabase Edge Functions were present.
+- Supabase linter returned 14 multiple-permissive-policy performance warnings and 9 unindexed foreign-key notices. Security, performance and health checks completed; no critical finding was returned in this scan. The policy warnings need a careful policy consolidation review, not blanket permission changes.
+- Admin Auth user bootstrap and public-signup configuration have not been independently verified.
 
-Neutral editable biographies are used. No unverified qualifications, achievements or client results have been invented.
+## Completed in the existing project
+- [x] Responsive public-site foundation and shared header/footer.
+- [x] Existing public routes listed above.
+- [x] Supabase schema and CMS data tables.
+- [x] RLS-enabled public content and admin-role policies.
+- [x] Seeded 13 services, 6 FAQs and four ordered leadership profiles.
+- [x] Generic admin CRUD UI and team/media upload UI.
+- [x] Contact form UI and existing server API route.
+- [x] Metadata, sitemap and robots files.
+- [x] Existing CI workflow passed on the audited main commit.
 
-## Remaining items — do not mark as complete
-- [ ] Upload the four supplied portrait files and official logo into the repository or Supabase Storage, then attach the portrait URLs to the corresponding records. The database image_url values are currently null.
-- [ ] Apply the requested corporate-office background edit to the specific original photo once the exact source image is confirmed for Sadaqat Abbas. Preserve the person's identity and natural appearance.
-- [ ] Configure a real first administrator in Supabase Auth and assign the owner role.
-- [ ] Add verified contact details, testimonials and client case studies.
-- [ ] Configure a production URL and deployment.
+## Remaining — release blockers
+- [ ] Convert server-rendered Next.js pages, dynamic routes, cookie-based Supabase SSR and API routes to a GitHub Pages-compatible static export and browser-side Supabase architecture. This is a cross-cutting change; do not set output: export until incompatible server-only features are removed or replaced.
+- [ ] Add a dedicated GitHub Actions Pages workflow that builds and deploys the exported Next.js artifact. The currently observed Pages workflow is GitHub's Jekyll build/deploy workflow; its green status does not prove that the Next.js application was built or deployed.
+- [ ] Add and verify project basePath/assetPrefix, static route generation and refresh/deep-link fallback for the repository Pages URL.
+- [ ] Replace the contact API route with direct, validated Supabase submission protected by narrow RLS insert rules and abuse controls.
+- [ ] Migrate admin authentication to a static-host-compatible browser session flow and verify every privileged table and Storage operation using RLS.
+- [ ] Resolve Supabase linter policy/performance warnings after reviewing intended role access; add missing foreign-key indexes where appropriate.
+- [ ] Verify the first trusted owner account and confirm public registration is disabled.
+- [ ] Upload the original official logo and the four verified portrait files. Current Storage bucket is empty and all team image_url values are NULL.
+- [ ] Confirm the image-to-person mapping from the original files before uploading; apply the requested background edit only to the confirmed Sadaqat Abbas original.
+- [ ] Complete remaining CMS workflow details (search/filter/sort, publish controls, pagination and appropriate module-specific validation) and test all CRUD operations.
+- [ ] Add/verify SEO, metadata and accessible image handling across all required pages.
+- [ ] Run fresh npm install, typecheck, lint and build after implementation; verify mobile/desktop, forms, authentication, CRUD, Storage and RLS.
+- [ ] Verify the actual published Pages URL and browser behavior before claiming deployment success.
+- [ ] Add verified contact details, testimonials and client case studies; do not invent business claims or results.
 
 ## Hosting constraint
-The current application uses Next.js server components, cookie-based Supabase SSR and API routes. GitHub Pages serves static files only; it cannot run this server-side Next.js application as currently built. Do not describe the site as live on GitHub Pages. A GitHub-only static deployment requires a deliberate conversion to static export/client-side Supabase flows and replacement of server API routes. No Vercel or other hosting provider has been configured.
+GitHub Pages is static hosting and cannot execute Next.js server components, route handlers or cookie-backed server sessions. The existing application still contains these server-only features. The observed GitHub Pages workflow ran Jekyll successfully, not the Next.js app build. Therefore the site is NOT yet verified as a working GitHub Pages deployment. Do not claim it is live until the static conversion, dedicated Pages workflow and published-site smoke tests pass.
 
 ## Environment
 - NEXT_PUBLIC_SITE_URL
 - NEXT_PUBLIC_SUPABASE_URL
 - NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
 
-Never expose a Supabase secret/service-role key in browser code or commit secrets.
+Only the Supabase publishable key belongs in browser code. Never expose a service-role or secret key in NEXT_PUBLIC_ variables or commit secrets.
