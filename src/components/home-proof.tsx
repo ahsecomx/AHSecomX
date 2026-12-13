@@ -1,11 +1,111 @@
 "use client";
+
 import Link from "next/link";
-import Image from "next/image";
-import {useEffect,useState} from "react";
-import {createClient} from "@/lib/supabase/client";
-type Row={id:string;title?:string;slug?:string;marketplace?:string|null;industry?:string|null;challenge?:string|null;name?:string;designation?:string;bio?:string|null;image_url?:string|null;quote?:string;client_name?:string;company?:string|null;role?:string|null};
-export function HomeProof(){
- const [team,setTeam]=useState<Row[]>([]),[stories,setStories]=useState<Row[]>([]),[quotes,setQuotes]=useState<Row[]>([]);
- useEffect(()=>{let active=true;async function load(){try{const s=createClient();const results=await Promise.all([s.from("team_members").select("id,name,designation,bio,image_url").eq("is_published",true).order("display_order").limit(4),s.from("case_studies").select("id,title,slug,marketplace,industry,challenge").eq("is_published",true).order("published_at",{ascending:false}).limit(3),s.from("testimonials").select("id,client_name,company,role,quote").eq("is_published",true).order("display_order").limit(3)]);if(active){setTeam(results[0].data??[]);setStories(results[1].data??[]);setQuotes(results[2].data??[]);}}catch{} }void load();return()=>{active=false;};},[]);
- return <><section className="section"><div className="container"><div className="section-head"><span className="eyebrow">Selected work</span><h2>Proof should be earned, not invented.</h2><p>We share project stories and outcomes only when the information is verified and approved.</p></div>{stories.length?<div className="card-grid">{stories.map(x=><article className="service-card" key={x.id}><span className="eyebrow">{x.marketplace||x.industry||"Case study"}</span><h3>{x.title}</h3><p>{x.challenge}</p><Link className="text-link" href={"/case-studies/"+x.slug}>Read case study ↗</Link></article>)}</div>:<div className="empty-note">Approved client case studies will appear here when verified project information is available. No sample results are presented as real client outcomes.</div>}</div></section><section className="section section-soft"><div className="container"><div className="section-head"><span className="eyebrow">The people behind the work</span><h2>Meet the team.</h2><p>Our team profiles will be published here once approved biographies and role details are available.</p></div>{team.length?<div className="card-grid">{team.map(x=><article className="service-card" key={x.id}>{x.image_url?<Image src={x.image_url} alt={x.name||"AHSecomX team member"} width={76} height={76} unoptimized style={{width:76,height:76,objectFit:"cover",borderRadius:16,marginBottom:20}}/>:<div className="service-icon">{(x.name||"AH").split(" ").map(v=>v[0]).join("").slice(0,2)}</div>}<h3>{x.name}</h3><p><strong>{x.designation}</strong></p><p>{x.bio}</p></article>)}</div>:<div className="empty-note">Team profiles are not published yet. Add verified team members in the admin workspace to display them here.</div>}</div></section><section className="section"><div className="container"><div className="section-head"><span className="eyebrow">Client perspective</span><h2>Trust is built through the work.</h2><p>Testimonials are displayed only after client approval.</p></div>{quotes.length?<div className="card-grid">{quotes.map(x=><article className="service-card" key={x.id}><p>“{x.quote}”</p><h3>{x.client_name}</h3><p>{[x.role,x.company].filter(Boolean).join(" · ")}</p></article>)}</div>:<div className="empty-note">Approved client testimonials will appear here when provided. No fabricated reviews or endorsements are used.</div>}</div></section></>;
+import { useEffect, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
+
+type CaseStudy = {
+  id: string;
+  title: string;
+  slug: string;
+  marketplace: string | null;
+  industry: string | null;
+  challenge: string | null;
+};
+
+type Testimonial = {
+  id: string;
+  client_name: string;
+  company: string | null;
+  role: string | null;
+  quote: string;
+};
+
+export function HomeProof() {
+  const [stories, setStories] = useState<CaseStudy[]>([]);
+  const [quotes, setQuotes] = useState<Testimonial[]>([]);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+
+    async function load() {
+      const supabase = createClient();
+      const [caseStudies, testimonials] = await Promise.all([
+        supabase
+          .from("case_studies")
+          .select("id,title,slug,marketplace,industry,challenge")
+          .eq("is_published", true)
+          .order("published_at", { ascending: false })
+          .limit(3),
+        supabase
+          .from("testimonials")
+          .select("id,client_name,company,role,quote")
+          .eq("is_published", true)
+          .order("display_order")
+          .limit(3),
+      ]);
+
+      if (!active) return;
+      setStories((caseStudies.data ?? []) as CaseStudy[]);
+      setQuotes((testimonials.data ?? []) as Testimonial[]);
+      setLoaded(true);
+    }
+
+    void load();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (!loaded || (!stories.length && !quotes.length)) return null;
+
+  return (
+    <>
+      {stories.length > 0 && (
+        <section className="section">
+          <div className="container">
+            <div className="section-head">
+              <span className="eyebrow">Selected work</span>
+              <h2>Real work. Verified outcomes.</h2>
+              <p>Explore approved project stories and the thinking behind each engagement.</p>
+            </div>
+            <div className="card-grid">
+              {stories.map((story) => (
+                <article className="service-card" key={story.id}>
+                  <span className="eyebrow">{story.marketplace || story.industry || "Case study"}</span>
+                  <h3>{story.title}</h3>
+                  {story.challenge && <p>{story.challenge}</p>}
+                  <Link className="text-link" href={"/case-studies/" + story.slug}>Read case study ↗</Link>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {quotes.length > 0 && (
+        <section className="section section-soft">
+          <div className="container">
+            <div className="section-head">
+              <span className="eyebrow">Client perspective</span>
+              <h2>What clients say.</h2>
+              <p>Feedback shared with client approval.</p>
+            </div>
+            <div className="card-grid">
+              {quotes.map((quote) => (
+                <article className="service-card" key={quote.id}>
+                  <p>“{quote.quote}”</p>
+                  <h3>{quote.client_name}</h3>
+                  {(quote.role || quote.company) && (
+                    <p>{[quote.role, quote.company].filter(Boolean).join(" · ")}</p>
+                  )}
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+    </>
+  );
 }
