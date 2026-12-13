@@ -324,3 +324,18 @@ input,select,textarea{accent-color:#1769aa}
 .marketplace-home-logo{height:54px;display:flex;align-items:center;margin-bottom:16px}
 .marketplace-home-logo img{display:block;max-width:145px;max-height:44px;object-fit:contain}
 .marketplace-home-card .text-link{margin-top:10px}
+
+/* Active page and reliable marketplace logo fallbacks */
+.header-nav-row .desktop-nav a.nav-active:not(.nav-home){color:#fff;background:linear-gradient(100deg,#0877b9,#13a88b);padding:0 15px;border-radius:22px;height:34px}
+.header-nav-row .desktop-nav a.nav-active:hover{color:#fff;filter:brightness(1.06)}
+.mobile-nav a.nav-active{color:#0877b9;background:#eaf5f8;border-left:3px solid #12a88a;padding:9px 12px;border-radius:0 8px 8px 0}
+.marketplace-brand-mark{min-height:58px}
+.marketplace-brand-mark img{max-width:170px;max-height:52px}
+.amazon-wordmark{display:inline-flex;align-items:flex-end;gap:3px;color:#17212b;font-size:34px;font-weight:800;letter-spacing:-2px;line-height:1}
+.amazon-wordmark span{font-size:22px;color:#f0a323;line-height:1.2}
+.walmart-wordmark{display:inline-flex;align-items:center;gap:7px;color:#0874c9;font-size:30px;letter-spacing:-1.2px;line-height:1}
+.walmart-wordmark i{font-style:normal;color:#f5b323;font-size:28px}
+.marketplace-home-logo .amazon-wordmark{font-size:27px}
+.marketplace-home-logo .walmart-wordmark{font-size:24px}
+.marketplace-logo-frame.logo-fallback:after,.marketplace-home-logo.logo-fallback:after{content:attr(aria-label);font-size:25px;font-weight:800;color:#1769aa;letter-spacing:-.7px}
+@media(max-width:900px){.header-nav-row .desktop-nav a.nav-active:not(.nav-home){height:32px}}
