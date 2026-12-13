@@ -19,4 +19,4 @@ Migrations in supabase/migrations match the connected project's migration histor
 ## Security
 Never expose a Supabase secret/service-role key in browser code. Keep lead and admin data protected by RLS. Review policies and admin CRUD validation before production.
 
-See PROJECT_STATUS.md for progress.
+The public Leadership section is managed from Admin → Team members. Upload profile images in Admin → Image Studio, then paste each public image URL into the matching team member record. The official logo and original leadership portraits must be supplied as image files before they can be accurately cropped or edited.\n\nSee PROJECT_STATUS.md for progress.
