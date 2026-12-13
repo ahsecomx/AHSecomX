@@ -1,12 +1,5 @@
-"use client";
 import Link from "next/link";
-import {useEffect,useState} from "react";
-import {useParams} from "next/navigation";
-import {AdminGate} from "@/components/admin-gate";
-import {AdminTable} from "@/components/admin-table";
-import {createClient} from "@/lib/supabase/client";
+import AdminTableWorkspace from "@/components/admin-table-workspace";
 const allowed=["team_members","services","service_features","service_faqs","case_studies","case_study_metrics","testimonials","leads","lead_notes","blog_posts","faqs","website_pages","media_assets","site_settings","user_roles","blog_categories","blog_tags","activity_logs"];
-const labels:Record<string,string>={service_features:"Service features",service_faqs:"Service FAQs",case_study_metrics:"Case study metrics",lead_notes:"Lead notes",activity_logs:"Activity logs",team_members:"Team members",services:"Services",case_studies:"Case studies",testimonials:"Testimonials",leads:"Leads",blog_posts:"Blog posts",faqs:"FAQs",website_pages:"Website pages",media_assets:"Media library",site_settings:"Site settings",user_roles:"User roles",blog_categories:"Blog categories",blog_tags:"Blog tags"};
 export function generateStaticParams(){return allowed.map(table=>({table}));}
-function TableWorkspace({table}:{table:string}){const [rows,setRows]=useState<any[]>([]);const [error,setError]=useState("");useEffect(()=>{let active=true;async function load(){const s=createClient();const {data,error}=await s.from(table).select("*").limit(100);if(!active)return;if(error)setError(error.message);else setRows(data??[]);}void load();return()=>{active=false;};},[table]);return <section className="section"><div className="container"><Link className="text-link" href="/admin">← Admin overview</Link><h1 style={{fontSize:42}}>{labels[table]}</h1>{error?<p className="error">Could not load records: {error}</p>:<AdminTable table={table} initialRows={rows}/>}</div></section>;}
-export default function AdminTablePage(){const params=useParams<{table:string}>();const table=params.table;if(!allowed.includes(table))return <section className="section"><div className="container"><h1>Unknown workspace module</h1><Link href="/admin">Return to Admin</Link></div></section>;return <AdminGate><TableWorkspace table={table}/></AdminGate>;}
+export default async function AdminTablePage({params}:{params:Promise<{table:string}>}){const {table}=await params;if(!allowed.includes(table))return <section className="section"><div className="container"><h1>Unknown workspace module</h1><Link href="/admin">Return to Admin</Link></div></section>;return <AdminTableWorkspace table={table}/>;}
