@@ -1,6 +1,6 @@
 "use client";
 
-import {useEffect,useState} from 'react';
+import {useState} from 'react';
 import {createClient} from '@/lib/supabase/client';
 
 type Media={id:string;name:string;path:string;mime_type?:string|null;alt_text?:string|null;created_at?:string};
@@ -8,8 +8,6 @@ export function ImageStudio({initialImages,initialError}:{initialImages:Media[];
   const [images,setImages]=useState(initialImages);
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState(initialError);
-  useEffect(()=>setImages(initialImages),[initialImages]);
-  useEffect(()=>setMessage(initialError),[initialError]);
   const [selected,setSelected]=useState('');
   const [alt,setAlt]=useState('');
   async function upload(e:React.ChangeEvent<HTMLInputElement>){
