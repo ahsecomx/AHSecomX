@@ -949,3 +949,26 @@ h1 .gradient-text,h2 .gradient-text{
   .admin-login-card{padding:25px 21px;border-radius:15px}
   .admin-login-card h1{font-size:31px!important}
 }
+
+
+/* Refined hero accent: one confident brand gradient, no rainbow lettering or glow */
+.hero-content h1.hero-headline .headline-accent{
+  display:block!important;
+  width:fit-content!important;
+  max-width:100%!important;
+  color:#0877b9!important;
+  -webkit-text-fill-color:transparent!important;
+  background:linear-gradient(102deg,#0877b9 0%,#096f9c 56%,#0b8d7d 100%)!important;
+  background-image:linear-gradient(102deg,#0877b9 0%,#096f9c 56%,#0b8d7d 100%)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  text-shadow:0 2px 12px rgba(8,119,185,.10)!important;
+  filter:none!important;
+  animation:none!important;
+}
+@media(max-width:600px){
+  .hero-content h1.hero-headline .headline-accent{
+    width:100%!important;
+    line-height:1.13!important;
+  }
+}
