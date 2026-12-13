@@ -17,7 +17,6 @@ const fields: Record<string, string[]> = {
   lead_notes: ["lead_id", "note"],
   blog_posts: ["title", "slug", "excerpt", "content", "seo_title", "seo_description", "status", "published_at"],
   faqs: ["question", "answer", "category", "display_order", "is_published"],
-  website_pages: ["title", "slug", "content", "seo_title", "seo_description", "is_published"],
   blog_categories: ["name", "slug", "description"],
   blog_tags: ["name", "slug"],
   site_settings: ["key", "value"],
