@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, BarChart3, Compass, Layers3, ShieldCheck, Sparkles, Target, TrendingUp } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Compass, Target, TrendingUp } from "lucide-react";
 import { services,processSteps,marketplaces } from "@/lib/data";
 import { HomeProof } from "@/components/home-proof";
 import { createClient } from "@/lib/supabase/server";

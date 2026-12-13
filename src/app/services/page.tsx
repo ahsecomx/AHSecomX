@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- Supabase result types are pending generated database typings. */
 import Link from "next/link";
 import {services} from "@/lib/data";
 import {createClient} from "@/lib/supabase/server";

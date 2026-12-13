@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- Supabase result types are pending generated database typings. */
 import Link from 'next/link';
 import {createClient} from '@/lib/supabase/server';
 export async function HomeProof(){let team:any[]=[];let stories:any[]=[];let quotes:any[]=[];try{const s=await createClient();const results=await Promise.all([s.from('team_members').select('id,name,designation,bio,image_url').eq('is_published',true).order('display_order').limit(4),s.from('case_studies').select('id,title,slug,marketplace,industry,challenge').eq('is_published',true).order('published_at',{ascending:false}).limit(3),s.from('testimonials').select('id,client_name,company,role,quote').eq('is_published',true).order('display_order').limit(3)]);team=results[0].data??[];stories=results[1].data??[];quotes=results[2].data??[];}catch{}
