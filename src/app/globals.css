@@ -704,3 +704,28 @@ h1 .gradient-text,h2 .gradient-text{
   .marketplace-logo-frame{height:82px;min-height:82px}
   .marketplace-logo-card .platform-mark{transform:scale(.92);transform-origin:center}
 }
+
+/* Detailed marketplace management cards */
+.marketplace-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+.marketplace-service-card{min-width:0;display:flex;flex-direction:column;padding:25px 24px 22px;border:1px solid #dce7f0;border-radius:17px;background:#fff;box-shadow:0 12px 34px rgba(7,27,45,.055);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.marketplace-service-card:hover{transform:translateY(-4px);border-color:#b9d5e8;box-shadow:0 20px 42px rgba(7,27,45,.10)}
+.marketplace-service-card-top{display:flex;align-items:flex-start;gap:14px;min-width:0}
+.marketplace-service-card-top>.platform-mark{flex:none;min-width:78px;min-height:66px;padding:8px;background:linear-gradient(135deg,#f3f8fc,#edf5f8)}
+.marketplace-service-heading{min-width:0;flex:1}
+.marketplace-service-heading h3{margin:1px 0 12px;font-size:19px;line-height:1.25;font-weight:800;color:#0b2e48;-webkit-text-fill-color:#0b2e48}
+.marketplace-service-markets{display:flex;flex-direction:column;gap:7px}
+.marketplace-market-label{display:inline-flex;align-items:center;gap:5px;color:#64788b;font-size:10px;font-weight:800;letter-spacing:.55px;text-transform:uppercase}
+.marketplace-market-label svg{color:#0b83a6}
+.marketplace-market-tags{display:flex;flex-wrap:wrap;gap:6px}
+.marketplace-market-tag{display:inline-flex;align-items:center;min-height:23px;padding:3px 9px;border-radius:999px;background:#eaf5fb;color:#075985;font-size:11px;line-height:1.2;font-weight:800}
+.marketplace-service-summary{margin:20px 0 15px;color:#506579;font-size:13px;line-height:1.75}
+.marketplace-service-list{list-style:none;display:grid;gap:10px;padding:0;margin:0 0 22px}
+.marketplace-service-list li{display:flex;align-items:flex-start;gap:9px;color:#344c60;font-size:12px;line-height:1.5}
+.marketplace-service-list li svg{flex:none;margin-top:1px;color:#0c9b83}
+.marketplace-service-link{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:15px;border-top:1px solid #e6edf3;color:#0877b9;font-size:12px;font-weight:850}
+.marketplace-service-link svg{transition:transform .18s ease}
+.marketplace-service-link:hover{color:#075985}
+.marketplace-service-link:hover svg{transform:translateX(3px)}
+.marketplace-market-note{max-width:920px;margin:25px auto 0;color:#738395;font-size:11px;line-height:1.65;text-align:center}
+@media(max-width:1000px){.marketplace-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.marketplace-service-grid{grid-template-columns:1fr;gap:16px}.marketplace-service-card{padding:21px 19px 19px;border-radius:14px}.marketplace-service-card-top{gap:12px}.marketplace-service-card-top>.platform-mark{min-width:70px;min-height:61px}.marketplace-service-heading h3{font-size:17px;margin-bottom:10px}.marketplace-service-summary{margin:16px 0 13px;font-size:12px}.marketplace-service-list{gap:9px}}
