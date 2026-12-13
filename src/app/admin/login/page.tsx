@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -49,7 +50,7 @@ export default function AdminLogin() {
           <h1 style={{ fontSize: 38 }}>{mode === "login" ? "Admin sign in" : "Reset your password"}</h1>
           <p className="form-note">
             {mode === "login"
-              ? "Access is limited to invited team members. Public registration is disabled."
+              ? "Access is limited to approved AHSecomX team accounts. New public registrations do not receive admin access."
               : "Enter your administrator email address. We will send a secure password reset link if an account exists."}
           </p>
 
@@ -74,9 +75,12 @@ export default function AdminLogin() {
 
           <div style={{ marginTop: 18, display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
             {mode === "login" ? (
-              <button type="button" className="text-link" onClick={() => { setMode("reset"); setMessage(""); setSuccess(""); }}>
-                Forgot password?
-              </button>
+              <>
+                <button type="button" className="text-link" onClick={() => { setMode("reset"); setMessage(""); setSuccess(""); }}>
+                  Forgot password?
+                </button>
+                <Link className="text-link" href="/admin/setup">First-time owner setup ↗</Link>
+              </>
             ) : (
               <button type="button" className="text-link" onClick={() => { setMode("login"); setMessage(""); setSuccess(""); }}>
                 Back to sign in
