@@ -320,3 +320,7 @@ input,select,textarea{accent-color:#1769aa}
 .footer-contact a:hover{color:#fff}
 @media(max-width:900px){.marketplace-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.marketplace-logo-grid{grid-template-columns:1fr;gap:15px}.marketplace-logo-card{padding:22px}.marketplace-logo-card p{min-height:0}.whatsapp-float{right:15px;bottom:15px;padding:13px;border-radius:50%;width:54px;height:54px;justify-content:center}.whatsapp-float span{display:none}}
+
+.marketplace-home-logo{height:54px;display:flex;align-items:center;margin-bottom:16px}
+.marketplace-home-logo img{display:block;max-width:145px;max-height:44px;object-fit:contain}
+.marketplace-home-card .text-link{margin-top:10px}
