@@ -1,0 +1,1 @@
+import type {MetadataRoute} from 'next';export default function sitemap():MetadataRoute.Sitemap{const base='https://ahsecomx.com';return ['','about','services','case-studies','blog','faqs','contact','privacy','terms'].map(p=>({url:p?base+'/'+p:base,lastModified:new Date(),changeFrequency:'weekly',priority:p===''?1:.7}));}

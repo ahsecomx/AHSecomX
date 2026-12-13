@@ -1,26 +1,22 @@
 # AHSecomX
-
-Premium e-commerce growth and marketplace management agency website.
+Professional e-commerce growth and marketplace management agency website.
 
 ## Stack
 - Next.js App Router + TypeScript
-- Tailwind CSS
-- Supabase Postgres, Auth and Storage
+- Tailwind CSS v4
+- Supabase PostgreSQL, Auth and Storage
 
-## Getting started
-1. Install Node.js 20.9+.
-2. Copy `.env.example` to `.env.local` and set the Supabase project URL and publishable key.
-3. Install dependencies with `npm install`.
-4. Run `npm run dev` and open http://localhost:3000.
+## Local setup
+1. Use Node.js 20.9 or newer.
+2. Copy .env.example to .env.local.
+3. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY.
+4. Run npm install, then npm run dev.
+5. Open http://localhost:3000.
 
-## Environment
-- `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+## Supabase
+The initial migration is in supabase/migrations/202612130001_initial_schema.sql and has been applied to the connected Supabase project. RLS is enabled. Public registration is intentionally disabled. To bootstrap the first administrator, create a trusted user through Supabase Auth, then insert an owner role for that user's UUID into public.user_roles from the SQL editor.
 
-Never put a Supabase secret/service-role key in a browser-exposed variable.
+## Security
+Never expose a Supabase secret/service-role key in browser code. Keep lead and admin data protected by RLS. Review policies and admin CRUD validation before production.
 
-## Supabase setup
-Apply `supabase/migrations/202612130001_initial_schema.sql` to the existing project. Tables use RLS. Public access is limited to published content; leads and admin data are private. Create the first administrator by promoting a trusted authenticated account through the Supabase SQL editor; public admin registration is intentionally disabled.
-
-## Current phase
-See [PROJECT_STATUS.md](./PROJECT_STATUS.md).
+See PROJECT_STATUS.md for progress.
