@@ -1,63 +1,60 @@
 # AHSecomX Project Status
-Updated: 2026-12-13 (repository audit and foreign-key index remediation)
+Updated: 2026-12-13 (GitHub Pages static-export migration and Supabase review)
 
-## Verified repository baseline
-- Next.js 16 App Router, TypeScript, Tailwind CSS v4, Supabase JS/SSR.
-- Existing public routes include Home, About, Services and service details, Case Studies and details, Blog and details, FAQs, Contact, Team, Privacy and Terms.
-- Existing admin modules cover team, services, service features/FAQs, case studies/metrics, testimonials, leads/notes, blog posts/categories/tags, FAQs, website pages, media, site settings, roles and activity logs.
-- Existing CI workflow checks typecheck, lint and Next.js production build. Latest recorded CI run on the audited main commit succeeded: https://github.com/ahsecomx/AHSecomX/actions/runs/49141054021
-- No package lockfile was present in the repository tree at audit time.
+## Repository and hosting
+- Next.js 16 App Router, TypeScript, Tailwind CSS v4, Supabase JS/SSR dependency.
+- Public routes: Home, About, Services/details, Case Studies/details, Blog/details, FAQs, Contact, Team, Privacy and Terms.
+- Admin CMS includes 19 workspace modules.
+- The latest main branch includes `output: "export"`, `trailingSlash: true`, GitHub Pages basePath `/AHSecomX`, browser-side Supabase content reads and client-side Admin role verification.
+- Server API route handlers for leads and sign-out were removed; Contact now inserts directly through the Supabase browser client under RLS.
+- Blog and case-study detail pages are generated at build time from published Supabase rows. Publishing new entries requires a new Pages build.
+- A dedicated `.github/workflows/deploy.yml` now builds `out/` and deploys it using GitHub Pages Actions. The first end-to-end deployment and live-site smoke test are not yet verified.
+- CI uses Node.js 22, typecheck, lint and Next.js build. Latest static-export CI is running after the FAQ type fix; check Actions before claiming success.
+- No package lockfile is present; workflows currently use `npm install`.
 
-## Connected Supabase baseline
-- Existing project: ahsecomx's Project (ref: adimvnadzznwwfpeqmdf), ACTIVE_HEALTHY, PostgreSQL 17.
-- Four recorded migrations currently exist in Supabase; the repository contains the matching initial schema and subsequent migration files.
-- Public schema tables inspected; RLS is enabled on all listed application tables.
-- Existing records preserved: 4 team members, 13 services, 6 FAQs.
-- Leadership order and designations verified:
+## Supabase baseline
+- Project: ahsecomx's Project (ref: adimvnadzznwwfpeqmdf), ACTIVE_HEALTHY, PostgreSQL 17.
+- Seven migrations are recorded, including FK indexes, consolidated RLS policies and optimized lead insert policy.
+- RLS is enabled on application tables. Security Advisor / security issue checks are clear.
+- Performance Advisor currently reports only nine unused-index INFO notices. These indexes were just added and have not yet seen representative production workload; do not drop them solely based on this early signal.
+- Verified content counts: 4 team members, 13 services, 6 FAQs, 0 blog posts, 0 case studies, 0 testimonials and 0 leads.
+- Leadership order and roles:
   1. Ali Raza — CEO & Founder
   2. Sadaqat Abbas — Managing Director
   3. Ali Hassan — Operations Manager
   4. Malik Atif — Technical Lead
-- All four team records are published; all four image_url fields are NULL.
-- site-media Storage bucket exists and is public for public image delivery; no objects were present in that bucket at audit time. Upload/update/delete policies require an admin role.
-- No Supabase Edge Functions were present.
-- Supabase performance review originally identified 9 unindexed foreign keys and 14 multiple-permissive-policy warnings. Added and applied the nine foreign-key indexes through migration `20261213173720_add_foreign_key_indexes.sql`; a follow-up linter scan no longer reports unindexed foreign keys. It now reports the new indexes as unused (expected immediately after creation, before representative workload) and still reports 14 multiple-permissive-policy warnings. Consolidating those policies requires a careful access-preserving migration.
-- Admin Auth user bootstrap and public-signup configuration have not been independently verified.
+- All four team records are published; all four image_url values are NULL.
+- The `site-media` Storage bucket exists but currently contains no objects. Upload/update/delete policies are admin-role restricted.
+- No Supabase Edge Functions are present.
+- A browser-safe publishable key is used in the static deployment workflow. Never use a service-role or secret key in frontend code.
 
-## Completed in the existing project
-- [x] Responsive public-site foundation and shared header/footer.
-- [x] Existing public routes listed above.
-- [x] Supabase schema and CMS data tables.
-- [x] RLS-enabled public content and admin-role policies.
-- [x] Seeded 13 services, 6 FAQs and four ordered leadership profiles.
-- [x] Generic admin CRUD UI and team/media upload UI.
-- [x] Contact form UI and existing server API route.
-- [x] Metadata, sitemap and robots files.
-- [x] Existing CI workflow passed on the audited main commit.
+## Completed
+- [x] Responsive public-site design system, brand colors, header/navigation, hero and page styling.
+- [x] Public routes and Admin CMS foundation.
+- [x] Supabase schema, RLS, seed services/FAQs/team profiles.
+- [x] Nine FK indexes applied.
+- [x] Consolidated permissive RLS policies and optimized lead insert policy.
+- [x] Contact form moved from server API to validated browser-side Supabase insert with honeypot.
+- [x] Public team, homepage proof, services, FAQs, blog and case-study listings moved to browser-side Supabase reads where appropriate.
+- [x] Admin dashboard, table modules and Image Studio moved to browser-side auth/data access with an AdminGate role check.
+- [x] Dynamic service/blog/case-study pages made statically enumerable for build-time generation.
+- [x] Next.js static export configuration and dedicated GitHub Pages deployment workflow added.
+- [x] Sitemap and README deployment documentation updated.
+- [x] Contact email validation regex corrected.
 
-## Remaining — release blockers
-- [ ] Convert server-rendered Next.js pages, dynamic routes, cookie-based Supabase SSR and API routes to a GitHub Pages-compatible static export and browser-side Supabase architecture. This is a cross-cutting change; do not set output: export until incompatible server-only features are removed or replaced.
-- [ ] Add a dedicated GitHub Actions Pages workflow that builds and deploys the exported Next.js artifact. The currently observed Pages workflow is GitHub's Jekyll build/deploy workflow; its green status does not prove that the Next.js application was built or deployed.
-- [ ] Add and verify project basePath/assetPrefix, static route generation and refresh/deep-link fallback for the repository Pages URL.
-- [ ] Replace the contact API route with direct, validated Supabase submission protected by narrow RLS insert rules and abuse controls.
-- [ ] Migrate admin authentication to a static-host-compatible browser session flow and verify every privileged table and Storage operation using RLS.
-- [x] Add the nine missing foreign-key indexes and record/apply the migration.
-- [ ] Consolidate 14 multiple-permissive RLS policies without changing public/admin access semantics.
-- [ ] Verify the first trusted owner account and confirm public registration is disabled.
-- [ ] Upload the original official logo and the four verified portrait files. Current Storage bucket is empty and all team image_url values are NULL.
-- [ ] Confirm the image-to-person mapping from the original files before uploading; apply the requested background edit only to the confirmed Sadaqat Abbas original.
-- [ ] Complete remaining CMS workflow details (search/filter/sort, publish controls, pagination and appropriate module-specific validation) and test all CRUD operations.
-- [ ] Add/verify SEO, metadata and accessible image handling across all required pages.
-- [ ] Run fresh npm install, typecheck, lint and build after implementation; verify mobile/desktop, forms, authentication, CRUD, Storage and RLS. CI for the latest index migration is still running.
-- [ ] Verify the actual published Pages URL and browser behavior before claiming deployment success.
-- [ ] Add verified contact details, testimonials and client case studies; do not invent business claims or results.
+## Remaining release checks
+- [ ] Latest CI must pass typecheck, lint and static Next.js build after the final commits.
+- [ ] Dedicated Pages workflow must pass its static build, upload and deploy jobs.
+- [ ] Verify Pages project settings and confirm the new Actions deployment replaces the prior Jekyll deployment.
+- [ ] Open the actual public URL and test all routes, CSS/assets, direct URL refresh and mobile layout.
+- [ ] Test Admin login/logout, role denial for non-admin users, CRUD operations and Storage upload with a real authorized account.
+- [ ] Test a real Contact enquiry and confirm it appears in Admin Leads.
+- [ ] Upload the four original individual team portraits and official logo. The bucket is currently empty; do not use the composite showcase graphic as individual portraits.
+- [ ] Add approved blog posts, case studies and testimonials when real content is available; current tables are empty. Re-run the Pages workflow after publishing content so static detail routes are generated.
+- [ ] Verify the first trusted owner account and that public sign-up is disabled.
+- [ ] Finish CMS search/filter/sort, pagination and module-specific validation.
+- [ ] Review npm audit findings on future dependency updates; the latest recorded audit output had no vulnerabilities.
+- [ ] Recheck index usage after representative database workload.
 
-## Hosting constraint
-GitHub Pages is static hosting and cannot execute Next.js server components, route handlers or cookie-backed server sessions. The existing application still contains these server-only features. The observed GitHub Pages workflow ran Jekyll successfully, not the Next.js app build. Therefore the site is NOT yet verified as a working GitHub Pages deployment. Do not claim it is live until the static conversion, dedicated Pages workflow and published-site smoke tests pass.
-
-## Environment
-- NEXT_PUBLIC_SITE_URL
-- NEXT_PUBLIC_SUPABASE_URL
-- NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
-
-Only the Supabase publishable key belongs in browser code. Never expose a service-role or secret key in NEXT_PUBLIC_ variables or commit secrets.
+## GitHub Pages constraints
+GitHub Pages only serves static files. The static conversion is now implemented in the repository, but it is not considered live until the new Pages workflow succeeds and the published URL passes smoke tests. The project remains limited to GitHub Pages and Supabase; no other hosting provider is part of the plan.
