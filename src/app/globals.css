@@ -658,3 +658,49 @@ h1 .gradient-text,h2 .gradient-text{
 @media(prefers-reduced-motion:reduce){
   .hero-content h1.hero-headline .headline-accent{animation:none!important}
 }
+
+/* Local marketplace logo marks: no external icon CDN, consistent on every device */
+.marketplace-home-logo,.marketplace-logo-frame{
+  display:flex;align-items:center;justify-content:flex-start;
+  min-height:66px;height:66px;margin-bottom:17px;
+}
+.marketplace-logo-frame{
+  height:100px;min-height:100px;justify-content:center;
+  border-radius:13px;background:linear-gradient(135deg,#f7faff,#edf4fa);
+  overflow:hidden;
+}
+.platform-mark{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:0;max-width:100%;min-height:54px;padding:7px 10px;
+  border-radius:12px;background:linear-gradient(135deg,#f7faff,#edf4fa);
+  box-shadow:inset 0 0 0 1px rgba(7,39,64,.055);
+}
+.marketplace-logo-frame .platform-mark{background:transparent;box-shadow:none}
+.platform-wordmark{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;line-height:1}
+.platform-wordmark svg{display:block;flex:none}
+.amazon-platform-wordmark{flex-direction:column;gap:0;color:#172b3c;font-family:Arial,sans-serif;font-size:29px;font-weight:800;letter-spacing:-1.8px}
+.amazon-platform-wordmark svg{width:73px;height:15px;margin-top:-4px}
+.walmart-platform-wordmark{gap:7px;color:#0874c9;font-family:Arial,sans-serif;font-size:25px;font-weight:750;letter-spacing:-1.1px}
+.walmart-platform-wordmark svg{width:23px;height:23px}
+.ebay-platform-wordmark{font-family:Arial,sans-serif;font-size:34px;font-weight:800;letter-spacing:-2.4px}
+.ebay-platform-wordmark span:nth-child(1){color:#e53238}
+.ebay-platform-wordmark span:nth-child(2){color:#0064d2}
+.ebay-platform-wordmark span:nth-child(3){color:#f5af02}
+.ebay-platform-wordmark span:nth-child(4){color:#86b817}
+.etsy-platform-wordmark{font-family:Georgia,serif;color:#f1641e;font-size:36px;font-weight:700;letter-spacing:-1.5px}
+.shopify-platform-wordmark{gap:6px;color:#324c3a;font-family:Arial,sans-serif;font-size:23px;font-weight:800;letter-spacing:-1px}
+.shopify-platform-wordmark svg{width:30px;height:36px}
+.tiktok-platform-wordmark{gap:7px;color:#111827;font-family:Arial,sans-serif;font-size:25px;font-weight:850;letter-spacing:-1.3px}
+.tiktok-platform-wordmark svg{width:29px;height:35px}
+.temu-platform-wordmark{gap:5px;color:#f36c21;font-family:Arial,sans-serif;font-size:30px;font-weight:900;letter-spacing:-1.4px}
+.temu-platform-wordmark svg{width:30px;height:30px}
+.marketplace-home-card .marketplace-home-logo{justify-content:flex-start}
+.marketplace-home-card .platform-mark{padding:4px 6px;background:transparent;box-shadow:none}
+.marketplace-home-card .amazon-platform-wordmark{font-size:25px}
+.marketplace-home-card .etsy-platform-wordmark{font-size:31px}
+.marketplace-home-card .tiktok-platform-wordmark{font-size:22px}
+@media(max-width:600px){
+  .marketplace-home-logo{min-height:60px;height:60px;margin-bottom:14px}
+  .marketplace-logo-frame{height:82px;min-height:82px}
+  .marketplace-logo-card .platform-mark{transform:scale(.92);transform-origin:center}
+}
