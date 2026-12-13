@@ -14,7 +14,7 @@ Professional e-commerce growth and marketplace management agency website.
 5. Open http://localhost:3000.
 
 ## Supabase
-The initial migration is in supabase/migrations/202612130001_initial_schema.sql and has been applied to the connected Supabase project. RLS is enabled. Public registration is intentionally disabled. To bootstrap the first administrator, create a trusted user through Supabase Auth, then insert an owner role for that user's UUID into public.user_roles from the SQL editor.
+Migrations in supabase/migrations match the connected project's migration history. RLS is enabled. Public registration is intentionally disabled. To bootstrap the first administrator, create a trusted user through Supabase Auth, then insert an owner role for that user's UUID into public.user_roles from the SQL editor.
 
 ## Security
 Never expose a Supabase secret/service-role key in browser code. Keep lead and admin data protected by RLS. Review policies and admin CRUD validation before production.
