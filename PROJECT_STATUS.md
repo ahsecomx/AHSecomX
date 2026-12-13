@@ -21,7 +21,7 @@ Updated: 2026-12-13 (repository audit and foreign-key index remediation)
 - All four team records are published; all four image_url fields are NULL.
 - site-media Storage bucket exists and is public for public image delivery; no objects were present in that bucket at audit time. Upload/update/delete policies require an admin role.
 - No Supabase Edge Functions were present.
-- Supabase performance review originally identified 9 unindexed foreign keys and 14 multiple-permissive-policy warnings. Added and applied the nine foreign-key indexes through migration `20261213223000_add_foreign_key_indexes.sql`; a follow-up linter scan no longer reports unindexed foreign keys. It now reports the new indexes as unused (expected immediately after creation, before representative workload) and still reports 14 multiple-permissive-policy warnings. Consolidating those policies requires a careful access-preserving migration.
+- Supabase performance review originally identified 9 unindexed foreign keys and 14 multiple-permissive-policy warnings. Added and applied the nine foreign-key indexes through migration `20261213173720_add_foreign_key_indexes.sql`; a follow-up linter scan no longer reports unindexed foreign keys. It now reports the new indexes as unused (expected immediately after creation, before representative workload) and still reports 14 multiple-permissive-policy warnings. Consolidating those policies requires a careful access-preserving migration.
 - Admin Auth user bootstrap and public-signup configuration have not been independently verified.
 
 ## Completed in the existing project
