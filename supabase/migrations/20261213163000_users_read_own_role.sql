@@ -1,1 +1,0 @@
-create policy "Users read own roles" on public.user_roles for select to authenticated using(user_id=(select auth.uid()));
