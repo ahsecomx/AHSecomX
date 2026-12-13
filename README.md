@@ -38,11 +38,15 @@ Manage profile text, display order, publish state and portrait URLs in Admin →
 
 The latest recorded CI run on the audited main commit passed: https://github.com/ahsecomx/AHSecomX/actions/runs/49141054021. Re-run these checks after every implementation milestone.
 
-## GitHub Pages status
-**Not yet deployed as a verified Next.js website.** GitHub Pages serves static files only. This application still uses Next.js server components, cookie-based Supabase SSR and API route handlers, so the current app cannot be deployed to Pages unchanged. The previously observed green Pages workflow was GitHub's Jekyll build/deploy workflow, not a Next.js static export.
+## GitHub Pages deployment
+The repository now contains a Next.js static-export configuration and a dedicated GitHub Actions Pages workflow. Public CMS content and Admin access use the browser Supabase client; contact enquiries are inserted directly into Supabase under RLS. Blog and case-study detail pages are generated at build time from published records, so publishing new records requires running the Pages deployment workflow again.
 
-A Pages release requires a deliberate static-export conversion, browser-side Supabase auth/data access, secure RLS-backed contact submissions, correct repository base paths and static deep-link handling, followed by a dedicated GitHub Actions Pages workflow and published-site smoke tests. Do not set `output: "export"` until the incompatible server-only routes and components have been migrated.
+**Required one-time GitHub setup:** open repository Settings → Secrets and variables → Actions → New repository secret, then add:
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 
-No Vercel, Netlify, Firebase or other hosting provider is part of this project.
+These are the Supabase project URL and publishable (browser-safe) key. Never add a service-role or secret key. The deploy workflow deliberately stops if either setting is missing. The expected project URL is `https://adimvnadzznwwfpeqmdf.supabase.co`.
+
+The workflow builds `out/` and publishes it with GitHub Pages Actions at `https://ahsecomx.github.io/AHSecomX/`. The first deployment must be verified in Actions and on the live URL. No Vercel, Netlify, Firebase or other hosting provider is part of this project.
 
 See [PROJECT_STATUS.md](./PROJECT_STATUS.md) for the verified database, security, deployment and asset checklist.
