@@ -34,8 +34,8 @@ jobs:
         env:
           GITHUB_PAGES: "true"
           NEXT_PUBLIC_SITE_URL: https://ahsecomx.github.io/AHSecomX
-          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
-          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+          NEXT_PUBLIC_SUPABASE_URL: https://adimvnadzznwwfpeqmdf.supabase.co
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_E8NMOMRwDa4aab5gKwxUDQ_QN3E0yoq
       - name: Verify static export output
         run: test -f out/index.html && test -f out/admin/index.html && test -f out/admin/login/index.html && test -f out/admin/setup/index.html && test -f out/admin/update-password/index.html
       - name: Configure GitHub Pages
