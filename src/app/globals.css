@@ -729,3 +729,66 @@ h1 .gradient-text,h2 .gradient-text{
 .marketplace-market-note{max-width:920px;margin:25px auto 0;color:#738395;font-size:11px;line-height:1.65;text-align:center}
 @media(max-width:1000px){.marketplace-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.marketplace-service-grid{grid-template-columns:1fr;gap:16px}.marketplace-service-card{padding:21px 19px 19px;border-radius:14px}.marketplace-service-card-top{gap:12px}.marketplace-service-card-top>.platform-mark{min-width:70px;min-height:61px}.marketplace-service-heading h3{font-size:17px;margin-bottom:10px}.marketplace-service-summary{margin:16px 0 13px;font-size:12px}.marketplace-service-list{gap:9px}}
+
+/* Letter-by-letter AHSecomX aurora colors: crisp contrast, calm medium-speed motion */
+.animated-color-text{display:inline;white-space:normal}
+.animated-color-accessible{
+  position:absolute!important;width:1px!important;height:1px!important;
+  padding:0!important;margin:-1px!important;overflow:hidden!important;
+  clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important
+}
+.animated-color-visual{display:inline}
+.hero-content h1.hero-headline .animated-color-letter{
+  display:inline-block;
+  color:#1768e8;
+  -webkit-text-fill-color:currentColor!important;
+  text-shadow:0 0 1px currentColor,0 0 8px rgba(36,130,226,.20);
+  animation:ahsecomx-letter-spectrum 4.6s ease-in-out infinite;
+  animation-fill-mode:both;
+  will-change:color,text-shadow;
+}
+.hero-content h1.hero-headline .animated-color-space{
+  display:inline;
+  -webkit-text-fill-color:inherit;
+}
+.hero-content h1.hero-headline .animated-color-letter:nth-of-type(7n+1){
+  --letter-a:#1768e8;--letter-b:#36a5f5;--letter-c:#13a99c
+}
+.hero-content h1.hero-headline .animated-color-letter:nth-of-type(7n+2){
+  --letter-a:#0798ad;--letter-b:#26bdc6;--letter-c:#5277e8
+}
+.hero-content h1.hero-headline .animated-color-letter:nth-of-type(7n+3){
+  --letter-a:#6955d9;--letter-b:#9870e8;--letter-c:#387edb
+}
+.hero-content h1.hero-headline .animated-color-letter:nth-of-type(7n+4){
+  --letter-a:#087d86;--letter-b:#18b7a3;--letter-c:#3978dc
+}
+.hero-content h1.hero-headline .animated-color-letter:nth-of-type(7n+5){
+  --letter-a:#245fb6;--letter-b:#518ce9;--letter-c:#9564d4
+}
+.hero-content h1.hero-headline .animated-color-letter:nth-of-type(7n+6){
+  --letter-a:#109b7e;--letter-b:#54bea4;--letter-c:#2875ce
+}
+.hero-content h1.hero-headline .animated-color-letter:nth-of-type(7n){
+  --letter-a:#4d63dc;--letter-b:#8b70d7;--letter-c:#13a5bd
+}
+@keyframes ahsecomx-letter-spectrum{
+  0%,100%{
+    color:var(--letter-a,#1768e8);
+    text-shadow:0 0 1px currentColor,0 0 7px rgba(39,119,220,.18)
+  }
+  48%{
+    color:var(--letter-b,#26a5c4);
+    text-shadow:0 0 2px currentColor,0 0 13px rgba(69,135,226,.28)
+  }
+  76%{
+    color:var(--letter-c,#13a99c);
+    text-shadow:0 0 2px currentColor,0 0 10px rgba(19,169,156,.22)
+  }
+}
+@media(max-width:600px){
+  .hero-content h1.hero-headline .animated-color-letter{text-shadow:0 0 1px currentColor,0 0 6px rgba(36,130,226,.18)}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-content h1.hero-headline .animated-color-letter{animation:none;color:var(--letter-b,#1768e8)}
+}
