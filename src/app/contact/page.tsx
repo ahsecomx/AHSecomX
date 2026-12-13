@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/page-hero";
 "use client";
 
 import { useState } from "react";
@@ -81,13 +82,7 @@ export default function Contact() {
 
   return (
     <>
-      <section className="page-hero">
-        <div className="container">
-          <span className="eyebrow">Start a conversation</span>
-          <h1>Let’s talk about what’s next.</h1>
-          <p>Share a little about your brand and goals. We’ll take it from there.</p>
-        </div>
-      </section>
+      <PageHero eyebrow="Start a conversation" title="Let’s talk about what’s next." description="Share a little about your brand and goals. We’ll take it from there." image="https://images.pexels.com/photos/7857532/pexels-photo-7857532.jpeg?auto=compress&cs=tinysrgb&w=1920" imageAlt="Small business team packing online orders" creditUrl="https://www.pexels.com/photo/woman-sitting-at-the-table-and-packing-orders-7857532/" creditLabel="Kampus Production · Pexels" />
       <section className="section">
         <div className="container" style={{ maxWidth: 850 }}>
           <form className="service-card" onSubmit={submit}>

@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/page-hero";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { MarketplaceServiceCard } from "@/components/marketplace-service-card";
@@ -11,16 +12,7 @@ export const metadata = {
 export default function Marketplaces() {
   return (
     <>
-      <section className="page-hero">
-        <div className="container">
-          <span className="eyebrow">Platforms we support</span>
-          <h1>One growth partner.<br/><span className="gradient-text">Multiple marketplaces.</span></h1>
-          <p>Explore platform-specific account management, catalog, advertising and store-growth services across key international buyer markets.</p>
-          <div className="button-row">
-            <Link className="button-primary" href="/contact">Discuss your marketplace goals <ArrowUpRight size={17}/></Link>
-          </div>
-        </div>
-      </section>
+      <PageHero eyebrow="Platforms we support" title={<>One growth partner.<br/><span className="gradient-text">Multiple marketplaces.</span></>} description="Explore platform-specific account management, catalog, advertising and store-growth services across key international buyer markets." image="https://images.pexels.com/photos/7289725/pexels-photo-7289725.jpeg?auto=compress&cs=tinysrgb&w=1920" imageAlt="Online store owner preparing products for marketplace orders" creditUrl="https://www.pexels.com/photo/man-preparing-packages-7289725/" creditLabel="Kampus Production · Pexels"><div className="button-row"><Link className="button-primary" href="/contact">Discuss your marketplace goals <ArrowUpRight size={17}/></Link></div></PageHero>
       <section className="section">
         <div className="container">
           <div className="section-head">
