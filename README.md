@@ -41,11 +41,7 @@ The latest recorded CI run on the audited main commit passed: https://github.com
 ## GitHub Pages deployment
 The repository now contains a Next.js static-export configuration and a dedicated GitHub Actions Pages workflow. Public CMS content and Admin access use the browser Supabase client; contact enquiries are inserted directly into Supabase under RLS. Blog and case-study detail pages are generated at build time from published records, so publishing new records requires running the Pages deployment workflow again.
 
-**Required one-time GitHub setup:** open repository Settings → Secrets and variables → Actions → New repository secret, then add:
-- `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
-
-These are the Supabase project URL and publishable (browser-safe) key. Never add a service-role or secret key. The deploy workflow deliberately stops if either setting is missing. The expected project URL is `https://adimvnadzznwwfpeqmdf.supabase.co`.
+The deployment workflow supplies the Supabase project URL and its browser-safe publishable key. A publishable key is designed to be included in public frontend code; RLS remains the access-control boundary. The workflow never uses a service-role or secret key.
 
 The workflow builds `out/` and publishes it with GitHub Pages Actions at `https://ahsecomx.github.io/AHSecomX/`. The first deployment must be verified in Actions and on the live URL. No Vercel, Netlify, Firebase or other hosting provider is part of this project.
 
