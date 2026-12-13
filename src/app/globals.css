@@ -451,3 +451,9 @@ h3,.service-card h3,.info-card h3,.team-card-body h3{font-family:"Space Grotesk"
 .marketplace-logo-card li svg{color:#12a88a;flex:none}
 @media(max-width:900px){.marketplace-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.desktop-nav{gap:4px}.desktop-nav a{padding:0 10px}}
 @media(max-width:600px){.marketplace-logo-grid{grid-template-columns:1fr}.desktop-nav{display:none}}
+
+
+/* Leadership portraits: render uploaded repository photos as real responsive images */
+.team-photo{overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#eaf2f8,#dce8ef)}
+.team-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 24%;position:relative;z-index:1}
+.team-photo.has-photo:after{z-index:2;pointer-events:none}
