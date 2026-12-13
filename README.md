@@ -31,6 +31,14 @@ To bootstrap the first administrator, create a trusted user through Supabase Aut
 
 Manage profile text, display order, publish state and portrait URLs in Admin → Team members. Confirm the original image-to-person mapping before uploading portraits. The official logo and original photographs still need to be uploaded; do not substitute invented brand artwork or guessed portraits.
 
+## Admin password recovery
+
+The Admin sign-in page includes a password reset request, and the recovery page lets an authenticated recovery session set and confirm a new password through Supabase Auth. In Supabase Dashboard → Authentication → URL Configuration, add this Redirect URL:
+
+`https://ahsecomx.github.io/AHSecomX/admin/update-password/**`
+
+Keep public sign-ups disabled. Password reset email delivery depends on Supabase Auth email/SMTP configuration and its rate limits. The first trusted owner account must still be created in Supabase Auth and assigned the owner role as described above.
+
 ## Checks
 - `npm run typecheck`
 - `npm run lint`
