@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 type TeamMember={id:string;name:string;designation:string;bio:string|null;image_url:string|null;display_order:number};
-function initials(name:string){return name.trim().split(/\\s+/).slice(0,2).map(part=>part[0]??"").join("").toUpperCase();}
+function initials(name:string){return name.trim().split(/\s+/).slice(0,2).map(part=>part[0]??"").join("").toUpperCase();}
 export function TeamSection({page=false}:{page?:boolean}){
  const [members,setMembers]=useState<TeamMember[]>([]);
  const [loading,setLoading]=useState(true);
