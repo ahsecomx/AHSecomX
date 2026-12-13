@@ -2,14 +2,14 @@
 Professional e-commerce growth and marketplace management agency website.
 
 ## Stack
-- Next.js App Router + TypeScript
+- Next.js 16 App Router + TypeScript
 - Tailwind CSS v4
 - Supabase PostgreSQL, Auth and Storage
 
 ## Local setup
 1. Use Node.js 20.9 or newer.
 2. Copy .env.example to .env.local.
-3. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY.
+3. Set NEXT_PUBLIC_SITE_URL, NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY.
 4. Run npm install, then npm run dev.
 5. Open http://localhost:3000.
 
