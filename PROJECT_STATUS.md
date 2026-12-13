@@ -1,5 +1,5 @@
 # AHSecomX Project Status
-Updated: 2026-12-13 (repository and connected Supabase audit)
+Updated: 2026-12-13 (repository audit and foreign-key index remediation)
 
 ## Verified repository baseline
 - Next.js 16 App Router, TypeScript, Tailwind CSS v4, Supabase JS/SSR.
@@ -21,7 +21,7 @@ Updated: 2026-12-13 (repository and connected Supabase audit)
 - All four team records are published; all four image_url fields are NULL.
 - site-media Storage bucket exists and is public for public image delivery; no objects were present in that bucket at audit time. Upload/update/delete policies require an admin role.
 - No Supabase Edge Functions were present.
-- Supabase linter returned 14 multiple-permissive-policy performance warnings and 9 unindexed foreign-key notices. Security, performance and health checks completed; no critical finding was returned in this scan. The policy warnings need a careful policy consolidation review, not blanket permission changes.
+- Supabase performance review originally identified 9 unindexed foreign keys and 14 multiple-permissive-policy warnings. Added and applied the nine foreign-key indexes through migration `20261213223000_add_foreign_key_indexes.sql`; a follow-up linter scan no longer reports unindexed foreign keys. It now reports the new indexes as unused (expected immediately after creation, before representative workload) and still reports 14 multiple-permissive-policy warnings. Consolidating those policies requires a careful access-preserving migration.
 - Admin Auth user bootstrap and public-signup configuration have not been independently verified.
 
 ## Completed in the existing project
@@ -41,13 +41,14 @@ Updated: 2026-12-13 (repository and connected Supabase audit)
 - [ ] Add and verify project basePath/assetPrefix, static route generation and refresh/deep-link fallback for the repository Pages URL.
 - [ ] Replace the contact API route with direct, validated Supabase submission protected by narrow RLS insert rules and abuse controls.
 - [ ] Migrate admin authentication to a static-host-compatible browser session flow and verify every privileged table and Storage operation using RLS.
-- [ ] Resolve Supabase linter policy/performance warnings after reviewing intended role access; add missing foreign-key indexes where appropriate.
+- [x] Add the nine missing foreign-key indexes and record/apply the migration.
+- [ ] Consolidate 14 multiple-permissive RLS policies without changing public/admin access semantics.
 - [ ] Verify the first trusted owner account and confirm public registration is disabled.
 - [ ] Upload the original official logo and the four verified portrait files. Current Storage bucket is empty and all team image_url values are NULL.
 - [ ] Confirm the image-to-person mapping from the original files before uploading; apply the requested background edit only to the confirmed Sadaqat Abbas original.
 - [ ] Complete remaining CMS workflow details (search/filter/sort, publish controls, pagination and appropriate module-specific validation) and test all CRUD operations.
 - [ ] Add/verify SEO, metadata and accessible image handling across all required pages.
-- [ ] Run fresh npm install, typecheck, lint and build after implementation; verify mobile/desktop, forms, authentication, CRUD, Storage and RLS.
+- [ ] Run fresh npm install, typecheck, lint and build after implementation; verify mobile/desktop, forms, authentication, CRUD, Storage and RLS. CI for the latest index migration is still running.
 - [ ] Verify the actual published Pages URL and browser behavior before claiming deployment success.
 - [ ] Add verified contact details, testimonials and client case studies; do not invent business claims or results.
 
