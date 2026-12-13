@@ -196,3 +196,64 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  .service-card,.info-card,.step-card{padding:24px}
  .cta-panel{border-radius:18px}
 }
+
+
+/* Final site-wide consistency: admin workspace, content pages and controls */
+main{min-height:60vh}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.65;transform:none!important}
+img{max-width:100%}
+::placeholder{color:#91a1af;opacity:1}
+input,select,textarea{accent-color:#1769aa}
+.section .container>h1{color:#0b1f33;letter-spacing:-1.8px}
+.section .container>h2{color:#102b43;letter-spacing:-.8px}
+.section .container>.form-note{margin-top:-8px;margin-bottom:24px}
+.section .container>.card-grid{align-items:stretch}
+.section .container>.card-grid>.service-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.section .container>.card-grid>.service-card .text-link{margin-top:auto;padding-top:14px}
+.service-card form,.service-card .form-grid{width:100%}
+.service-card:has(>h2){box-shadow:0 12px 34px rgba(11,31,51,.055)}
+.form-note{color:#718397}
+.success,.error{border:1px solid transparent;border-radius:10px;padding:14px 16px;line-height:1.6}
+.success{background:#eaf8f3;border-color:#ccefe1;color:#08785d}
+.error{background:#fff1f0;border-color:#f7d2ce;color:#a62c25}
+.empty-note{background:#f8fafc;color:#63778a;border-color:#d9e4eb;line-height:1.75}
+.faq-item{padding:24px 0}
+.faq-item h3{font-size:18px;line-height:1.45}
+.faq-item p{font-size:14px;line-height:1.85;margin-bottom:0}
+.prose h2{font-size:27px;letter-spacing:-.7px}
+.prose p{font-size:15px;line-height:1.95}
+.prose .button-primary{margin-top:18px}
+.team-card{height:100%}
+.team-photo{background-color:#e8f0f4}
+.team-card-body{min-height:130px}
+.footer{position:relative}
+.footer a{transition:color .2s ease}
+.footer .brand-wordmark{color:#fff}
+.footer .brand-wordmark>span{color:#53d1ae}
+.footer .brand-wordmark small{color:#a5b7c7}
+.section .container>div[style*="overflow-x"]{border:1px solid #e3eaf0;border-radius:14px;background:#fff;box-shadow:0 8px 24px rgba(11,31,51,.035)}
+.section .container table{border-collapse:separate!important;border-spacing:0;width:100%;min-width:620px}
+.section .container table thead{background:#f4f8fa}
+.section .container table th{color:#3d566d;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:15px 14px!important;border-bottom:1px solid #e3eaf0!important}
+.section .container table td{color:#536a7e;padding:14px!important;border-bottom:1px solid #edf1f4!important;vertical-align:middle}
+.section .container table tbody tr:last-child td{border-bottom:0!important}
+.section .container table tbody tr:hover{background:#f8fbfc}
+.section .container table .text-link{border:0;background:none;padding:3px 0;font-size:12px}
+.section .container form.service-card{display:block}
+.section .container form.service-card h2{font-size:24px;margin-bottom:22px}
+.section .container input[type=file]{max-width:100%;padding:11px;background:#f8fafb;border:1px dashed #c9d8e2;border-radius:10px;color:#536a7e;font-size:12px}
+.section .container input[type=file]::file-selector-button{border:0;border-radius:7px;background:#e6f1f6;color:#155b87;padding:8px 12px;margin-right:12px;font-weight:700;cursor:pointer}
+.section .container img{border-radius:10px}
+@media(max-width:900px){
+ .section .container>.card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .footer-top{gap:34px}
+}
+@media(max-width:620px){
+ .section .container>.card-grid{grid-template-columns:1fr}
+ .section .container>h1{font-size:36px!important}
+ .section .container form.service-card{padding:22px}
+ .section .container form.service-card h2{font-size:21px}
+ .footer-links{width:100%;justify-content:space-between}
+ .team-card-body{min-height:0}
+}
