@@ -300,3 +300,23 @@ input,select,textarea{accent-color:#1769aa}
 .hero-visual-footer{border-color:#ffffff24;color:#9db6ca}
 @media(max-width:900px){.header-nav-row{display:none}.header-top{height:72px}.header-top .nav-wrap{padding:0 20px}.header-actions .nav-cta{margin:0}.mobile-toggle{display:grid;place-items:center;border:1px solid #dce6ee;border-radius:9px;width:42px;height:42px;background:#fff;color:#071b2d}.mobile-nav{top:72px;z-index:50;box-shadow:0 16px 30px #071b2d18}.hero-split{padding:62px 0 65px}.hero-layout{grid-template-columns:1fr;gap:32px}.hero-visual{max-width:650px;width:100%;margin:0 auto}}
 @media(max-width:600px){.header-portal{display:none}.brand-mark{width:41px;height:41px}.brand-wordmark{font-size:19px}.hero-content h1{font-size:clamp(43px,12vw,60px);letter-spacing:-2.8px}.hero-content .hero-copy{font-size:14px}.hero-visual{min-height:430px;padding:24px}.hero-visual-footer{left:24px;right:24px}.hero-orbit{transform:scale(.9);transform-origin:top center;margin-top:20px}}
+
+
+/* Marketplace brand directory */
+.marketplace-logo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:34px}
+.marketplace-logo-card{background:#fff;border:1px solid #e1eaf1;border-radius:18px;padding:26px;box-shadow:0 12px 35px #0b1f3309;transition:transform .2s ease,box-shadow .2s ease}
+.marketplace-logo-card:hover{transform:translateY(-4px);box-shadow:0 18px 42px #0b1f3317}
+.marketplace-logo-frame{height:76px;display:flex;align-items:center;justify-content:flex-start;margin-bottom:20px}
+.marketplace-logo-frame img{display:block;max-width:170px;max-height:58px;width:auto;height:auto;object-fit:contain}
+.marketplace-logo-card h3{font-size:21px;color:#0b1f33;margin:0 0 9px}
+.marketplace-logo-card p{font-size:14px;line-height:1.75;color:#617386;min-height:74px}
+.marketplace-logo-card ul{list-style:none;padding:0;margin:16px 0 20px;display:grid;gap:9px}
+.marketplace-logo-card li{display:flex;align-items:center;gap:8px;font-size:13px;color:#36516a}
+.marketplace-logo-card li svg{color:#12a88a;flex:none}
+.whatsapp-float{position:fixed;right:24px;bottom:24px;z-index:1000;display:inline-flex;align-items:center;gap:10px;padding:13px 19px;border-radius:999px;background:#20bd5a;color:#fff;text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 12px 32px #062c1d35;transition:transform .2s ease,box-shadow .2s ease}
+.whatsapp-float:hover{transform:translateY(-3px);box-shadow:0 16px 38px #062c1d45}
+.footer-contact{display:grid;gap:11px;margin-top:18px}
+.footer-contact a{display:flex;align-items:center;gap:9px;color:#c4d4e1;text-decoration:none;font-size:14px}
+.footer-contact a:hover{color:#fff}
+@media(max-width:900px){.marketplace-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.marketplace-logo-grid{grid-template-columns:1fr;gap:15px}.marketplace-logo-card{padding:22px}.marketplace-logo-card p{min-height:0}.whatsapp-float{right:15px;bottom:15px;padding:13px;border-radius:50%;width:54px;height:54px;justify-content:center}.whatsapp-float span{display:none}}
