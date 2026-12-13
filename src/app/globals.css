@@ -40,3 +40,16 @@
 .hero-visual-footer{position:absolute;bottom:24px;left:32px;right:32px;display:flex;justify-content:space-between;border-top:1px solid #ffffff25;padding-top:15px;color:#9ab2c4;font-size:8px;letter-spacing:1.4px;font-weight:800}
 @media(max-width:900px){.hero-split{background:linear-gradient(180deg,#f8fbff 0%,#f2f7fb 56%,#071b2d 56%,#0a2940 100%)}.hero-layout{grid-template-columns:1fr;gap:34px}.hero-visual{max-width:620px;width:100%;margin:0 auto}}
 @media(max-width:600px){.hero-split{padding:56px 0 60px}.hero-layout{gap:28px}.hero-visual{min-height:430px;padding:24px}.hero-visual-footer{left:24px;right:24px}.hero-orbit{transform:scale(.9);transform-origin:top center;margin-top:20px}.team-grid{grid-template-columns:1fr;max-width:440px}.team-photo{height:340px}}
+
+/* Leadership profile presentation */
+.team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;max-width:980px;margin:0 auto}
+.team-card{overflow:hidden;border:1px solid #dce6ef;border-radius:20px;background:#fff;box-shadow:0 14px 36px rgba(7,27,45,.07);transition:transform .25s ease,box-shadow .25s ease}
+.team-card:hover{transform:translateY(-5px);box-shadow:0 22px 46px rgba(7,27,45,.12)}
+.team-photo{height:370px;background:linear-gradient(145deg,#eaf2f8,#dce8ef);background-size:cover;background-position:center 28%;position:relative}
+.team-photo:after{content:"";position:absolute;inset:auto 0 0;height:32%;background:linear-gradient(transparent,rgba(7,27,45,.14))}
+.team-card-body{padding:22px 24px 25px}
+.team-card-body h3{font-size:22px;letter-spacing:-.4px;color:#071b2d;margin:0 0 5px}
+.team-designation{font-weight:700;color:#0877b9;margin:0 0 12px}
+.team-bio{font-size:14px;line-height:1.75;color:#536779;margin:0}
+@media(max-width:950px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.team-grid{grid-template-columns:1fr;max-width:440px}.team-photo{height:360px}.team-card-body{padding:20px}}
