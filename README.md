@@ -14,9 +14,15 @@ Professional e-commerce growth and marketplace management agency website.
 5. Open http://localhost:3000.
 
 ## Supabase
-Migrations in supabase/migrations match the connected project's migration history. RLS is enabled. Public registration is intentionally disabled. To bootstrap the first administrator, create a trusted user through Supabase Auth, then insert an owner role for that user's UUID into public.user_roles from the SQL editor.
+Migrations in supabase/migrations match the connected project's migration history. RLS is enabled. Public registration is disabled. To bootstrap the first administrator, create a trusted user through Supabase Auth, then insert an owner role for that user's UUID into public.user_roles from the SQL editor.
+
+## Leadership
+The public Our Team section reads published profiles from public.team_members. Manage names, designations, bios, order, publish state and portrait URLs from Admin → Team members. Team portrait uploads use the protected site-media bucket. The four leadership records are seeded in the requested order; image_url remains null until each original photo is uploaded. The official fifth-image logo is also still awaiting upload.
+
+## Deployment note
+This app currently relies on Next.js server components, cookie-based Supabase SSR and API routes. GitHub Pages does not execute server-side Next.js code. A GitHub Pages-only release therefore requires a separate static-export/client-side architecture conversion; this repository is not currently live as a GitHub Pages website. No Vercel or other hosting provider has been configured.
 
 ## Security
 Never expose a Supabase secret/service-role key in browser code. Keep lead and admin data protected by RLS. Review policies and admin CRUD validation before production.
 
-The public Leadership section is managed from Admin → Team members. Upload profile images in Admin → Image Studio, then paste each public image URL into the matching team member record. The official logo and original leadership portraits must be supplied as image files before they can be accurately cropped or edited.\n\nSee PROJECT_STATUS.md for progress.
+See PROJECT_STATUS.md for current progress and remaining release requirements.
