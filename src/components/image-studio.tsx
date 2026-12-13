@@ -7,7 +7,7 @@ type Media={id:string;name:string;path:string;mime_type?:string|null;alt_text?:s
 export function ImageStudio({initialImages,initialError}:{initialImages:Media[];initialError:string}){
   const [images,setImages]=useState(initialImages);\n  useEffect(()=>setImages(initialImages),[initialImages]);\n  useEffect(()=>setMessage(initialError),[initialError]);
   const [busy,setBusy]=useState(false);
-  const [message,setMessage]=useState(initialError);
+  const [message,setMessage]=useState(initialError);\n  useEffect(()=>setImages(initialImages),[initialImages]);\n  useEffect(()=>setMessage(initialError),[initialError]);
   const [selected,setSelected]=useState('');
   const [alt,setAlt]=useState('');
   async function upload(e:React.ChangeEvent<HTMLInputElement>){
