@@ -44,7 +44,7 @@ export default function Contact() {
       setStatus("Please check your details. The message must be at least 10 characters.");
       return;
     }
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setFailed(true);
       setStatus("Please enter a valid email address.");
       return;
