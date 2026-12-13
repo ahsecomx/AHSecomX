@@ -77,8 +77,43 @@ const marks: Record<string, () => ReactNode> = {
 };
 
 export function PlatformMark({ slug, name }: PlatformMarkProps) {
-  const Mark = marks[slug.toLowerCase()] ?? (() => <span className="platform-wordmark">{name}</span>);
-  return <span className={`platform-mark platform-mark-${slug.toLowerCase().replace(/[^a-z0-9-]/g,"-")}`} role="img" aria-label={`${name} logo`}>
-    <Mark/>
-  </span>;
+  const key = slug.toLowerCase();
+  let mark: ReactNode;
+
+  switch (key) {
+    case "amazon":
+      mark = <AmazonMark />;
+      break;
+    case "walmart":
+      mark = <WalmartMark />;
+      break;
+    case "ebay":
+      mark = <EbayMark />;
+      break;
+    case "etsy":
+      mark = <EtsyMark />;
+      break;
+    case "shopify":
+      mark = <ShopifyMark />;
+      break;
+    case "tiktok":
+    case "tiktok-shop":
+      mark = <TikTokMark />;
+      break;
+    case "temu":
+      mark = <TemuMark />;
+      break;
+    default:
+      mark = <span className="platform-wordmark">{name}</span>;
+  }
+
+  return (
+    <span
+      className={`platform-mark platform-mark-${key.replace(/[^a-z0-9-]/g, "-")}`}
+      role="img"
+      aria-label={`${name} logo`}
+    >
+      {mark}
+    </span>
+  );
 }
