@@ -8,6 +8,7 @@ Updated: 2026-12-13
 - [x] Contact form API with validation and Supabase lead insertion.
 - [x] Admin sign-in, role-checked dashboard and generic CRUD for team, services, case studies, metrics, testimonials, leads, notes, blog, categories/tags, FAQs, pages, media metadata, settings, user roles and activity logs.
 - [x] Admin media image upload to protected Supabase Storage bucket.
+- [x] Dedicated admin Image Studio page with authenticated uploads, media previews, and copyable image URLs.
 - [x] SEO metadata, dynamic sitemap, robots and Open Graph/Twitter metadata.
 - [x] Supabase schema, RLS, published-content policies, owner-only role management and site-media bucket applied.
 - [x] Seeded 13 core services and 6 FAQs into Supabase; no invented team members, testimonials or case-study results.
