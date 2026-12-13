@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { adminPasswordError } from "@/lib/security/password";
 
 type Mode = "signup" | "login";
 
@@ -31,9 +32,12 @@ export default function AdminSetup() {
       setMessage("The passwords do not match.");
       return;
     }
-    if (password.length < 10) {
-      setMessage("Use a password with at least 10 characters.");
-      return;
+    if (mode === "signup") {
+      const passwordError = adminPasswordError(password);
+      if (passwordError) {
+        setMessage(passwordError);
+        return;
+      }
     }
 
     setBusy(true);
@@ -88,7 +92,7 @@ export default function AdminSetup() {
           <span className="eyebrow">One-time secure setup</span>
           <h1 style={{ fontSize: 36 }}>Create the AHSecomX owner account</h1>
           <p className="form-note">
-            This setup key can be used once, expires automatically, and only works while no owner account exists. Ordinary visitors cannot grant themselves admin access.
+            This setup key can be used once, expires automatically, and only works while no owner account exists. Ordinary visitors cannot grant themselves admin access. New passwords need 12+ characters, uppercase and lowercase letters, a number and a symbol.
           </p>
 
           {message && <p className="error" role="status" aria-live="polite">{message}</p>}
@@ -112,13 +116,13 @@ export default function AdminSetup() {
 
           <div className="field" style={{ marginTop: 16 }}>
             <label htmlFor="password">{mode === "signup" ? "Create password" : "Password"}</label>
-            <input id="password" type="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} value={password} onChange={(event) => setPassword(event.target.value)} required minLength={10} />
+            <input id="password" type="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} value={password} onChange={(event) => setPassword(event.target.value)} required minLength={mode === "signup" ? 12 : 1} />
           </div>
 
           {mode === "signup" && (
             <div className="field" style={{ marginTop: 16 }}>
               <label htmlFor="confirmPassword">Confirm password</label>
-              <input id="confirmPassword" type="password" autoComplete="new-password" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} required minLength={10} />
+              <input id="confirmPassword" type="password" autoComplete="new-password" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} required minLength={12} />
             </div>
           )}
 

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { adminPasswordError } from "@/lib/security/password";
 
 export default function AdminUpdatePassword() {
   const router = useRouter();
@@ -41,8 +42,9 @@ export default function AdminUpdatePassword() {
     setMessage("");
     setSuccess("");
 
-    if (password.length < 8) {
-      setMessage("Your new password must be at least 8 characters long.");
+    const passwordError = adminPasswordError(password);
+    if (passwordError) {
+      setMessage(passwordError);
       return;
     }
     if (password !== confirmPassword) {
@@ -73,7 +75,7 @@ export default function AdminUpdatePassword() {
         <form className="service-card" onSubmit={submit}>
           <span className="eyebrow">Account security</span>
           <h1 style={{ fontSize: 38 }}>Create a new password</h1>
-          <p className="form-note">Choose a strong password with at least 8 characters.</p>
+          <p className="form-note">Use at least 12 characters with uppercase and lowercase letters, a number and a symbol.</p>
 
           {message && <p className="error" role="alert">{message}</p>}
           {success && <p className="success" role="status">{success}</p>}
@@ -84,11 +86,11 @@ export default function AdminUpdatePassword() {
             <>
               <div className="field">
                 <label htmlFor="new-password">New password</label>
-                <input id="new-password" type="password" autoComplete="new-password" minLength={8} value={password} onChange={(event) => setPassword(event.target.value)} required />
+                <input id="new-password" type="password" autoComplete="new-password" minLength={12} value={password} onChange={(event) => setPassword(event.target.value)} required />
               </div>
               <div className="field" style={{ marginTop: 16 }}>
                 <label htmlFor="confirm-password">Confirm new password</label>
-                <input id="confirm-password" type="password" autoComplete="new-password" minLength={8} value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} required />
+                <input id="confirm-password" type="password" autoComplete="new-password" minLength={12} value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} required />
               </div>
               <button className="button-primary" style={{ marginTop: 22 }} disabled={busy}>
                 {busy ? "Updating password…" : "Save new password"}
