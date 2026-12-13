@@ -19,6 +19,7 @@ import {
   MessageSquare,
   Newspaper,
   Search,
+  Share2,
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
@@ -66,6 +67,13 @@ const appGroups: { title: string; description: string; apps: AdminApp[] }[] = [
       { table: "blog_posts", label: "Blog Posts", description: "Write, edit and publish website articles.", icon: Newspaper, accent: "#2563eb", countable: true },
       { table: "blog_categories", label: "Blog Categories", description: "Organise posts into clear topics.", icon: FolderOpen, accent: "#0d9488", countable: true },
       { table: "blog_tags", label: "Blog Tags", description: "Add searchable labels to blog content.", icon: Tags, accent: "#7c3aed", countable: true },
+    ],
+  },
+  {
+    title: "Social & Branding",
+    description: "Control the social profiles and links shown on the public website.",
+    apps: [
+      { table: "social-links", label: "Social Links", description: "Add, edit, disable, reorder or remove footer social profiles.", icon: Share2, accent: "#0d9488", workspaceLabel: "Manage profiles" },
     ],
   },
   {
