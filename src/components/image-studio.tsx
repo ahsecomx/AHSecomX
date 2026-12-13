@@ -2,6 +2,7 @@
 
 import {useState} from 'react';
 import {createClient} from '@/lib/supabase/client';
+import Image from "next/image";
 
 type Media={id:string;name:string;path:string;mime_type?:string|null;alt_text?:string|null;created_at?:string};
 export function ImageStudio({initialImages,initialError}:{initialImages:Media[];initialError:string}){
@@ -42,7 +43,7 @@ export function ImageStudio({initialImages,initialError}:{initialImages:Media[];
     </div>
     <h2 style={{fontSize:26}}>Media library ({images.length})</h2>
     {images.length===0?<p className="form-note">No images uploaded yet. Choose an image above to get started.</p>:<div className="card-grid">{images.map(image=><article className="service-card" key={image.id} style={{minWidth:0}}>
-      <div style={{aspectRatio:'4 / 3',background:'#eaf1f6',borderRadius:12,overflow:'hidden',marginBottom:14}}><img src={image.path} alt={image.alt_text||image.name} style={{width:'100%',height:'100%',objectFit:'cover'}}/></div>
+      <div style={{aspectRatio:'4 / 3',background:'#eaf1f6',borderRadius:12,overflow:'hidden',marginBottom:14}}><Image src={image.path} alt={image.alt_text||image.name} width={600} height={450} unoptimized style={{width:"100%",height:"100%",objectFit:"cover"}}/></div>
       <h3 style={{overflowWrap:'anywhere'}}>{image.name}</h3>
       <p className="form-note">{image.mime_type||'Image'}{image.created_at?' · '+new Date(image.created_at).toLocaleDateString():''}</p>
       <button className="button-secondary" type="button" onClick={()=>copyUrl(image.path)}>Copy image URL</button>
