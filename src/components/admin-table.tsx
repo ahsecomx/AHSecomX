@@ -14,7 +14,7 @@ const fields: Record<string, string[]> = {
   case_study_metrics: ["case_study_id", "label", "value", "note", "display_order"],
   testimonials: ["client_name", "company", "role", "quote", "rating", "is_published", "display_order"],
   leads: ["status"],
-  website_messages: ["name", "phone", "email", "subject", "message", "status"],
+  website_messages: ["name", "message", "phone", "status", "email", "subject"],
   lead_notes: ["lead_id", "note"],
   blog_posts: ["title", "slug", "excerpt", "content", "seo_title", "seo_description", "status", "published_at"],
   faqs: ["question", "answer", "category", "display_order", "is_published"],
@@ -325,6 +325,7 @@ export function AdminTable({ table, initialRows }: { table: string; initialRows:
             <option value="published-post">Published (blog posts)</option>
             <option value="draft-post">Draft (blog posts)</option>
             {table === "leads" && ["New", "Contacted", "Qualified", "Proposal Sent", "Converted", "Closed", "Spam"].map((status) => <option key={status} value={status}>{status}</option>)}
+            {table === "website_messages" && ["New", "Read", "Replied", "Archived", "Spam"].map((status) => <option key={status} value={status}>{status}</option>)}
           </select>
         </div>
         <div className="field">
