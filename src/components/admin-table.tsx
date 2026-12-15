@@ -152,7 +152,7 @@ export function AdminTable({ table, initialRows }: { table: string; initialRows:
       setRows((current) => current.map((row) => row.id === data.id ? data : row));
       setReplyTarget(null);
       setReplyDraft("");
-      notify("Reply saved in the Messages Inbox. No SMS was sent.");
+      notify("Reply published. The visitor can view it on the website using their private tracking code.");
     } catch (error) {
       notify(error instanceof Error ? error.message : "Unable to save this reply.", "error");
     } finally {
@@ -298,7 +298,7 @@ export function AdminTable({ table, initialRows }: { table: string; initialRows:
             <button className="button-primary" type="button" disabled={busy || !replyDraft.trim()} onClick={() => void saveReply()}>{busy ? "Saving…" : "Save reply"}</button>
             <button className="button-secondary" type="button" disabled={busy} onClick={() => { setReplyTarget(null); setReplyDraft(""); }}>Cancel</button>
           </div>
-          <p className="form-note">This saves the reply in your website admin inbox. It does not send an SMS to the visitor.</p>
+          <p className="form-note">When you save this reply, it becomes visible to the visitor on the website's Track Your Message page. The visitor must use their private tracking code.</p>
         </div>
       )}
 
