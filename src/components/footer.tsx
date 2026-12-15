@@ -13,6 +13,7 @@ export function Footer() {
           <div className="footer-contact">
             <a href="mailto:ahsecomx@gmail.com"><Mail size={16} /> ahsecomx@gmail.com</a>
             <a href="tel:+923017029453"><Phone size={16} /> +92 301 7029453</a>
+            <a href="tel:+923421010231"><Phone size={16} /> +92 342 1010231</a>
             <a href="https://wa.me/923017029453" target="_blank" rel="noreferrer"><MessageCircle size={16} /> WhatsApp us</a>
           </div>
           <div style={{ marginTop: 22 }}>
