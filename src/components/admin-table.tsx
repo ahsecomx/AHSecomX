@@ -298,7 +298,7 @@ export function AdminTable({ table, initialRows }: { table: string; initialRows:
             <button className="button-primary" type="button" disabled={busy || !replyDraft.trim()} onClick={() => void saveReply()}>{busy ? "Saving…" : "Save reply"}</button>
             <button className="button-secondary" type="button" disabled={busy} onClick={() => { setReplyTarget(null); setReplyDraft(""); }}>Cancel</button>
           </div>
-          <p className="form-note">When you save this reply, it becomes visible to the visitor on the website's Track Your Message page. The visitor must use their private tracking code.</p>
+          <p className="form-note">When you save this reply, it becomes visible to the visitor on the website&apos;s Track Your Message page. The visitor must use their private tracking code.</p>
         </div>
       )}
 
