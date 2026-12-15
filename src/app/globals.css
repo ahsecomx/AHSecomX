@@ -1110,7 +1110,7 @@ h1 .gradient-text,h2 .gradient-text{
   display:inline-flex;align-items:center;justify-content:center;gap:10px;
   min-height:52px;padding:0 19px;border:0;border-radius:999px;
   color:#fff;background:linear-gradient(115deg,#0877b9,#087f9b);
-  box-shadow:0 12px 32px rgba(5,52,84,.28);font:700 14px inherit;
+  box-shadow:0 12px 32px rgba(5,52,84,.28);font-family:inherit;font-size:14px;font-weight:700;
   cursor:pointer;transition:transform .2s ease,box-shadow .2s ease;
 }
 .website-message-float:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(5,52,84,.34)}
@@ -1134,7 +1134,7 @@ h1 .gradient-text,h2 .gradient-text{
 .website-message-field{display:grid;gap:7px;margin:0 0 14px;color:#304b65;font-size:11px;font-weight:800}
 .website-message-field input,.website-message-field textarea{
   width:100%;min-width:0;padding:11px 12px;border:1px solid #dce5ef;border-radius:9px;
-  outline:0;background:#fbfdff;color:#18334f;font:400 13px inherit;resize:vertical
+  outline:0;background:#fbfdff;color:#18334f;font-family:inherit;font-size:13px;font-weight:400;resize:vertical
 }
 .website-message-field input:focus,.website-message-field textarea:focus{border-color:#168bb7;box-shadow:0 0 0 3px rgba(8,119,185,.10)}
 .website-message-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
