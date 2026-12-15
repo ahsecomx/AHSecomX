@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BrandLogo } from "@/components/brand-logo";
+import { WebsiteMessageButton } from "@/components/website-message-button";
 
 type SiteChromeProps = {
   children: ReactNode;
@@ -35,6 +36,7 @@ export function SiteChrome({
           </header>
         )}
         <main className="admin-route-main">{children}</main>
+        <WebsiteMessageButton />
       </>
     );
   }
@@ -45,6 +47,7 @@ export function SiteChrome({
       <main>{children}</main>
       {publicFooter}
       {publicWhatsApp}
+      <WebsiteMessageButton />
     </>
   );
 }
