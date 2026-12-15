@@ -14,6 +14,7 @@ const fields: Record<string, string[]> = {
   case_study_metrics: ["case_study_id", "label", "value", "note", "display_order"],
   testimonials: ["client_name", "company", "role", "quote", "rating", "is_published", "display_order"],
   leads: ["status"],
+  website_messages: ["name", "phone", "email", "subject", "message", "status"],
   lead_notes: ["lead_id", "note"],
   blog_posts: ["title", "slug", "excerpt", "content", "seo_title", "seo_description", "status", "published_at"],
   faqs: ["question", "answer", "category", "display_order", "is_published"],
@@ -249,7 +250,7 @@ export function AdminTable({ table, initialRows }: { table: string; initialRows:
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", gap: 15, alignItems: "center", flexWrap: "wrap", margin: "24px 0" }}>
         <p className="form-note">{rows.length} records loaded (up to 500). Search, filter and sort the loaded records below.</p>
-        {!["leads", "activity_logs"].includes(table) && (
+        {!["leads", "activity_logs", "website_messages"].includes(table) && (
           <button className="button-primary" type="button" onClick={() => setSelected({})}>Add record +</button>
         )}
       </div>
@@ -283,6 +284,10 @@ export function AdminTable({ table, initialRows }: { table: string; initialRows:
                 ) : key === "status" && table === "leads" ? (
                   <select id={`field-${key}`} name={key} defaultValue={String(selected[key] ?? "New")}>
                     {["New", "Contacted", "Qualified", "Proposal Sent", "Converted", "Closed", "Spam"].map((status) => <option key={status}>{status}</option>)}
+                  </select>
+                ) : key === "status" && table === "website_messages" ? (
+                  <select id={`field-${key}`} name={key} defaultValue={String(selected[key] ?? "New")}>
+                    {["New", "Read", "Replied", "Archived", "Spam"].map((status) => <option key={status}>{status}</option>)}
                   </select>
                 ) : key === "status" && table === "blog_posts" ? (
                   <select id={`field-${key}`} name={key} defaultValue={String(selected[key] ?? "draft")}>
