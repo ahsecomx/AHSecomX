@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
@@ -46,10 +46,6 @@ export default function MessageStatusLookup() {
       setBusy(false);
     }
   }, []);
-
-  useEffect(() => {
-    if (initialCode) void lookup(initialCode);
-  }, [initialCode, lookup]);
 
   return (
     <section className="service-card" style={{ maxWidth: 700, margin: "30px auto", padding: "clamp(22px,4vw,38px)" }}>
