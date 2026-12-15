@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
 type Message = {
@@ -14,21 +15,14 @@ type Message = {
 };
 
 export default function MessageStatusLookup() {
-  const [code, setCode] = useState("");
+  const searchParams = useSearchParams();
+  const initialCode = searchParams.get("code") ?? "";
+  const [code, setCode] = useState(initialCode);
   const [message, setMessage] = useState<Message | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const initialCode = params.get("code") ?? "";
-    if (initialCode) {
-      setCode(initialCode);
-      void lookup(initialCode);
-    }
-  }, []);
-
-  async function lookup(value = code) {
+  const lookup = useCallback(async (value: string) => {
     const token = value.trim().toLowerCase();
     if (!/^[a-f0-9]{64}$/.test(token)) {
       setError("Please enter the complete 64-character tracking code.");
@@ -51,14 +45,18 @@ export default function MessageStatusLookup() {
     } finally {
       setBusy(false);
     }
-  }
+  }, []);
+
+  useEffect(() => {
+    if (initialCode) void lookup(initialCode);
+  }, [initialCode, lookup]);
 
   return (
     <section className="service-card" style={{ maxWidth: 700, margin: "30px auto", padding: "clamp(22px,4vw,38px)" }}>
       <span className="website-message-kicker">AHSecomX SUPPORT</span>
       <h1 style={{ margin: "10px 0", color: "#102e49" }}>Track your message</h1>
       <p className="form-note">Enter the private tracking code you received after sending your website message. You can use this page to read our reply.</p>
-      <form onSubmit={(event) => { event.preventDefault(); void lookup(); }} style={{ display: "grid", gap: 12, marginTop: 22 }}>
+      <form onSubmit={(event) => { event.preventDefault(); void lookup(code); }} style={{ display: "grid", gap: 12, marginTop: 22 }}>
         <label className="website-message-field">Private tracking code
           <textarea rows={3} value={code} onChange={(event) => setCode(event.target.value)} placeholder="Paste your 64-character tracking code here" autoCapitalize="off" autoCorrect="off" spellCheck={false} required />
         </label>
