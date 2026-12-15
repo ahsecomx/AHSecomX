@@ -10,6 +10,7 @@ const allowed = [
   "case_study_metrics",
   "testimonials",
   "leads",
+  "website_messages",
   "lead_notes",
   "blog_posts",
   "faqs",
