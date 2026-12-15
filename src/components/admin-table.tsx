@@ -40,6 +40,8 @@ function displayValue(value: unknown) {
 export function AdminTable({ table, initialRows }: { table: string; initialRows: Row[] }) {
   const [rows, setRows] = useState(initialRows);
   const [selected, setSelected] = useState<Row | null>(null);
+  const [replyTarget, setReplyTarget] = useState<Row | null>(null);
+  const [replyDraft, setReplyDraft] = useState("");
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState<"success" | "error">("success");
   const [busy, setBusy] = useState(false);
@@ -127,6 +129,32 @@ export function AdminTable({ table, initialRows }: { table: string; initialRows:
       notify("Record saved successfully.");
     } catch (error) {
       notify(error instanceof Error ? error.message : "Unable to save this record.", "error");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function saveReply() {
+    if (!replyTarget?.id || !replyDraft.trim()) {
+      notify("Please write a reply first.", "error");
+      return;
+    }
+    setBusy(true);
+    setMessage("");
+    try {
+      const supabase = createClient();
+      const { data, error } = await supabase.from("website_messages").update({
+        admin_reply: replyDraft.trim(),
+        replied_at: new Date().toISOString(),
+        status: "Replied",
+      }).eq("id", replyTarget.id).select("*").single();
+      if (error) throw error;
+      setRows((current) => current.map((row) => row.id === data.id ? data : row));
+      setReplyTarget(null);
+      setReplyDraft("");
+      notify("Reply saved in the Messages Inbox. No SMS was sent.");
+    } catch (error) {
+      notify(error instanceof Error ? error.message : "Unable to save this reply.", "error");
     } finally {
       setBusy(false);
     }
@@ -257,6 +285,23 @@ export function AdminTable({ table, initialRows }: { table: string; initialRows:
 
       {message && <p className={messageType === "error" ? "error" : "success"} role={messageType === "error" ? "alert" : "status"}>{message}</p>}
 
+      {table === "website_messages" && replyTarget && (
+        <div className="service-card" style={{ marginBottom: 20 }}>
+          <h2>Reply to {displayValue(replyTarget.name)}</h2>
+          <p className="form-note" style={{ whiteSpace: "pre-wrap" }}>{displayValue(replyTarget.message)}</p>
+          {typeof replyTarget.admin_reply === "string" && replyTarget.admin_reply && <p><strong>Previous reply:</strong> {replyTarget.admin_reply}</p>}
+          <div className="field">
+            <label htmlFor="admin-message-reply">Your reply</label>
+            <textarea id="admin-message-reply" rows={5} value={replyDraft} onChange={(event) => setReplyDraft(event.target.value)} placeholder="Write your response here…" />
+          </div>
+          <div className="button-row" style={{ marginTop: 16 }}>
+            <button className="button-primary" type="button" disabled={busy || !replyDraft.trim()} onClick={() => void saveReply()}>{busy ? "Saving…" : "Save reply"}</button>
+            <button className="button-secondary" type="button" disabled={busy} onClick={() => { setReplyTarget(null); setReplyDraft(""); }}>Cancel</button>
+          </div>
+          <p className="form-note">This saves the reply in your website admin inbox. It does not send an SMS to the visitor.</p>
+        </div>
+      )}
+
       {table === "media_assets" && (
         <div className="service-card" style={{ marginBottom: 20 }}>
           <label htmlFor="media-upload">Upload an image (max 10 MB)</label>
@@ -363,6 +408,7 @@ export function AdminTable({ table, initialRows }: { table: string; initialRows:
                 <td style={{ padding: 12, borderBottom: "1px solid #e6ebf2", whiteSpace: "nowrap" }}>
                   {table !== "activity_logs" && (
                     <>
+                      {table === "website_messages" && <button className="text-link" type="button" disabled={busy} onClick={() => { setReplyTarget(row); setReplyDraft(typeof row.admin_reply === "string" ? row.admin_reply : ""); setSelected(null); }}>Reply</button>}
                       <button className="text-link" type="button" disabled={busy} onClick={() => setSelected(row)}>Edit</button>
                       <button className="text-link" type="button" disabled={busy} style={{ color: "#b42318", marginLeft: 12 }} onClick={() => void remove(row)}>Delete</button>
                     </>
