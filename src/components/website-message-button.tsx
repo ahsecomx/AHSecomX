@@ -26,7 +26,7 @@ export function WebsiteMessageButton() {
       setStatus("Please enter your name and a message (at least 2 characters).");
       return;
     }
-    if (email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setFailed(true);
       setStatus("Please enter a valid email address.");
       return;
