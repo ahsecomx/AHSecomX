@@ -17,6 +17,7 @@ import {
   ListChecks,
   LogOut,
   MessageSquare,
+  MessageSquareText,
   Newspaper,
   Search,
   Share2,
@@ -81,6 +82,7 @@ const appGroups: { title: string; description: string; apps: AdminApp[] }[] = [
     description: "Keep track of incoming enquiries and follow-up notes.",
     apps: [
       { table: "leads", label: "Leads", description: "Review and update incoming business enquiries.", icon: UserCheck, accent: "#0d9488", countable: true },
+      { table: "website_messages", label: "Messages Inbox", description: "Read and manage messages sent from the public website.", icon: MessageSquareText, accent: "#2563eb", countable: true },
       { table: "lead_notes", label: "Lead Notes", description: "Save internal notes against individual leads.", icon: StickyNote, accent: "#d97706", countable: true },
     ],
   },
